@@ -240,8 +240,8 @@
     min-height: 60vh;
 }
 
-/* Section block content inside editor — inherit parent colors, support block formatting */
-.tiptap-editor .section-block-content {
+/* Section + callout block content inside editor — inherit parent colors, support block formatting */
+.tiptap-editor :is(.section-block-content, .callout-block-content) {
     > * + * {
         margin-top: 0.5rem;
     }
@@ -362,8 +362,7 @@ div[data-type='callout'][data-label]:not([data-label=''])::before {
         monospace;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: var(--rule);
 }
 div[data-type='callout'][data-variant='amber'] {
@@ -377,6 +376,12 @@ div[data-type='callout'][data-variant='teal'] {
 }
 div[data-type='callout'][data-variant='green'] {
     --rule: var(--blk-ok);
+}
+div[data-type='callout'] > :first-child {
+    margin-top: 0;
+}
+div[data-type='callout'] > :last-child {
+    margin-bottom: 0;
 }
 
 div[data-type='section-block'] {
@@ -396,8 +401,7 @@ div[data-type='section-block'][data-label]:not([data-label=''])::before {
         monospace;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: var(--label);
 }
 div[data-type='section-block'] > :first-child {

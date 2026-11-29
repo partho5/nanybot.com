@@ -11,7 +11,8 @@ export default function CalloutBlock({
     const variant = (node.attrs.variant as VariantKey) || 'purple';
     const label = (node.attrs.label as string) || '';
     const colors = CALLOUT_VARIANTS[variant] ?? CALLOUT_VARIANTS.purple;
-    const isEmpty = node.content.size === 0;
+    const isEmpty =
+        node.childCount === 1 && node.firstChild?.content.size === 0;
 
     return (
         <NodeViewWrapper
@@ -40,7 +41,7 @@ export default function CalloutBlock({
                 <input
                     type="text"
                     value={label}
-                    placeholder="LABEL..."
+                    placeholder="Label..."
                     aria-label="Callout label"
                     onChange={(e) =>
                         updateAttributes({ label: e.target.value })
@@ -51,8 +52,7 @@ export default function CalloutBlock({
                         outline: 'none',
                         fontSize: 11,
                         fontWeight: 600,
-                        letterSpacing: '0.08em',
-                        textTransform: 'uppercase',
+                        letterSpacing: '0.02em',
                         color: colors.rule,
                         flex: 1,
                         padding: 0,
@@ -124,6 +124,7 @@ export default function CalloutBlock({
                     </div>
                 )}
                 <NodeViewContent
+                    className="callout-block-content"
                     style={{
                         lineHeight: '1.65',
                         color: 'var(--blk-ink)',

@@ -42,7 +42,7 @@ export default function SectionBlock({
                 <input
                     type="text"
                     value={label}
-                    placeholder="SECTION LABEL..."
+                    placeholder="Section label..."
                     aria-label="Section label"
                     onChange={(e) =>
                         updateAttributes({ label: e.target.value })
@@ -53,8 +53,7 @@ export default function SectionBlock({
                         outline: 'none',
                         fontSize: 11,
                         fontWeight: 600,
-                        letterSpacing: '0.08em',
-                        textTransform: 'uppercase',
+                        letterSpacing: '0.02em',
                         fontFamily: BLOCK_MONO,
                         color: colors.accent,
                         flex: 1,

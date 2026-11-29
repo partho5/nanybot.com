@@ -17,7 +17,12 @@ export const Callout = Node.create({
 
     group: 'block',
 
-    content: 'inline*',
+    // block+ so pasted multi-paragraph text (and lists, headings) stays inside the
+    // callout. Old single-line callouts (`<div data-type="callout">text</div>`) are
+    // wrapped in a paragraph on load, so stored content needs no migration.
+    content: 'block+',
+
+    defining: true,
 
     addAttributes() {
         return {
@@ -54,6 +59,7 @@ export const Callout = Node.create({
                     return commands.insertContent({
                         type: this.name,
                         attrs: { variant },
+                        content: [{ type: 'paragraph' }],
                     });
                 },
         };
