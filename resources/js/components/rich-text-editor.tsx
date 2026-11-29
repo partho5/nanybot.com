@@ -24,10 +24,12 @@ import type {
 } from '@/components/editor/block-palette';
 import ImageDialog from '@/components/editor/image-dialog';
 import type { ImageValues } from '@/components/editor/image-dialog';
+import MediaPickerDialog from '@/components/media/media-picker-dialog';
 import { Callout } from '@/extensions/callout-extension';
 import { CaptionedImage } from '@/extensions/image-extension';
 import { SectionBlock as SectionBlockExt } from '@/extensions/section-block-extension';
 import { Youtube, extractYoutubeId } from '@/extensions/youtube-extension';
+import type { MediaFile } from '@/types/media';
 
 const lowlight = createLowlight(common);
 
@@ -121,11 +123,13 @@ function Toolbar({
     editor,
     sticky = false,
     onImage,
+    onFile,
 }: {
     editor: Editor;
     sticky?: boolean;
     /** Opens the image dialog: edits the selected image, or inserts a new one. */
     onImage: () => void;
+    onFile: () => void;
 }) {
     const colorRef = useRef<HTMLInputElement>(null);
     const highlightRef = useRef<HTMLInputElement>(null);
@@ -440,6 +444,9 @@ function Toolbar({
                 >
                     🖼
                 </ToolbarBtn>
+                <ToolbarBtn onClick={onFile} title="Insert file from Files">
+                    📎
+                </ToolbarBtn>
                 <ToolbarBtn
                     onClick={openYtPanel}
                     active={ytPanel.open}
@@ -726,6 +733,7 @@ export default function RichTextEditor({
         mode: 'insert' | 'edit';
         initial: ImageValues | null;
     } | null>(null);
+    const [filePicker, setFilePicker] = useState(false);
 
     const editor = useEditor({
         autofocus: autoFocus ? 'end' : false,
@@ -827,6 +835,51 @@ export default function RichTextEditor({
         setImageDialog(null);
     }
 
+    // A file from the library: images go in as images, documents as a download link.
+    function insertFile(file: MediaFile) {
+        setFilePicker(false);
+
+        if (!editor) {
+            return;
+        }
+
+        if (file.is_image) {
+            editor
+                .chain()
+                .focus()
+                .setImage({
+                    src: file.url,
+                    alt: file.alt ?? undefined,
+                    width: file.width ?? undefined,
+                    height: file.height ?? undefined,
+                } as Parameters<
+                    NonNullable<typeof editor>['commands']['setImage']
+                >[0])
+                .run();
+
+            return;
+        }
+
+        const { empty } = editor.state.selection;
+
+        if (empty) {
+            editor
+                .chain()
+                .focus()
+                .insertContent({
+                    type: 'text',
+                    text: file.name,
+                    marks: [{ type: 'link', attrs: { href: file.url } }],
+                })
+                .unsetMark('link')
+                .insertContent(' ')
+                .run();
+        } else {
+            // Selected text becomes the link to the file.
+            editor.chain().focus().setLink({ href: file.url }).run();
+        }
+    }
+
     function removeImage() {
         editor?.chain().focus().deleteSelection().run();
         setImageDialog(null);
@@ -836,7 +889,12 @@ export default function RichTextEditor({
         <div
             className={`tiptap-editor rounded-md border border-input bg-card text-sm ${disabled ? 'pointer-events-none opacity-50' : ''}`}
         >
-            <Toolbar editor={editor} sticky={tall} onImage={openImage} />
+            <Toolbar
+                editor={editor}
+                sticky={tall}
+                onImage={openImage}
+                onFile={() => setFilePicker(true)}
+            />
             <BubbleMenu
                 editor={editor}
                 shouldShow={({ editor: e }) =>
@@ -882,6 +940,16 @@ export default function RichTextEditor({
                     onRemove={removeImage}
                     onClose={closeImage}
                     onUploaded={onImageUploaded}
+                />
+            )}
+            {filePicker && (
+                <MediaPickerDialog
+                    title="Insert a file"
+                    onClose={() => {
+                        setFilePicker(false);
+                        editor.commands.focus();
+                    }}
+                    onSelect={insertFile}
                 />
             )}
         </div>

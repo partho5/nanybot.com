@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ApiKeyController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\UploadSignatureController;
 use App\Http\Controllers\Admin\UserController;
@@ -29,6 +30,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('articles/autosave', [ArticleController::class, 'autosaveStore'])->middleware('throttle:120,1')->name('articles.autosave.store');
         Route::put('articles/{article}/autosave', [ArticleController::class, 'autosaveUpdate'])->middleware('throttle:120,1')->name('articles.autosave.update');
         Route::resource('articles', ArticleController::class)->except('show');
+
+        // Files library: everyone reuses every file; uploader or admin may edit/delete (MediaPolicy).
+        Route::get('files', [MediaController::class, 'index'])->name('files.index');
+        Route::get('files/browse', [MediaController::class, 'browse'])->name('files.browse');
+        Route::post('files', [MediaController::class, 'store'])->middleware('throttle:120,1')->name('files.store');
+        Route::get('files/{media}/usage', [MediaController::class, 'usage'])->name('files.usage');
+        Route::patch('files/{media}', [MediaController::class, 'update'])->name('files.update');
+        Route::delete('files/{media}', [MediaController::class, 'destroy'])->name('files.destroy');
 
         // Admins manage everyone; authors may edit only their own profile (checked in the controller).
         Route::resource('users', UserController::class)->only(['edit', 'update']);

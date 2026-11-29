@@ -30,6 +30,15 @@ and `MAILGUN_ENDPOINT` in extra.env (or `.env` on an existing install, then `php
     sudo /var/www/nanybot.com/deploy/deploy.sh   # pull, composer, npm build, migrate,
                                   #   caches, blog:cache-clear, reload FPM, restart queue
 
+### Files library (one-time, after the release that adds it)
+    php artisan media:import      # adds images already used in articles to Files (safe to re-run)
+
+Cloudinary settings it relies on (Cloudinary console, not this repo):
+- Upload preset (`CLOUDINARY_UPLOAD_PRESET`) → *Allowed formats*: add the document types authors may upload
+  (`pdf, doc, docx, xls, xlsx, ppt, pptx, txt, csv, zip`, and `svg` if wanted). Anything not listed is rejected
+  with "file format not allowed".
+- Settings → Security → *Allow delivery of PDF and ZIP files*: on, or readers get an error opening those links.
+
 ## nginx
 `nginx.conf` is the vhost, `security-headers.conf` is installed as
 `/etc/nginx/snippets/nanybot-security-headers.conf`. `nginx -t && systemctl reload nginx` after edits.

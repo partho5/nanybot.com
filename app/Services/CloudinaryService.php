@@ -130,6 +130,56 @@ class CloudinaryService
     }
 
     /**
+     * True when an upload response really came from Cloudinary for our account:
+     * Cloudinary signs public_id + version with our API secret.
+     */
+    public function verifyUploadSignature(string $publicId, string|int $version, string $signature): bool
+    {
+        $secret = config('services.cloudinary.api_secret');
+
+        if (! $secret) {
+            return false;
+        }
+
+        return hash_equals(sha1("public_id={$publicId}&version={$version}{$secret}"), $signature);
+    }
+
+    /**
+     * Delete one asset by public id. Documents are 'raw' assets, PDFs and
+     * images are 'image'. Silently skips when credentials are missing.
+     */
+    public function destroy(string $publicId, string $resourceType = 'image'): void
+    {
+        $cloudName = config('services.cloudinary.cloud_name');
+        $apiKey = config('services.cloudinary.api_key');
+        $apiSecret = config('services.cloudinary.api_secret');
+
+        if (! $cloudName || ! $apiKey || ! $apiSecret) {
+            Log::warning('Cloudinary credentials not configured; skipping deletion.', ['public_id' => $publicId]);
+
+            return;
+        }
+
+        $resourceType = in_array($resourceType, ['image', 'raw', 'video'], true) ? $resourceType : 'image';
+        $timestamp = time();
+        $signature = sha1("public_id={$publicId}&timestamp={$timestamp}{$apiSecret}");
+
+        try {
+            Http::post("https://api.cloudinary.com/v1_1/{$cloudName}/{$resourceType}/destroy", [
+                'public_id' => $publicId,
+                'api_key' => $apiKey,
+                'timestamp' => $timestamp,
+                'signature' => $signature,
+            ]);
+        } catch (\Throwable $e) {
+            Log::warning('Failed to delete Cloudinary asset.', [
+                'public_id' => $publicId,
+                'error' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    /**
      * Delete an image from Cloudinary by URL.
      * Silently skips non-Cloudinary URLs or missing credentials.
      */

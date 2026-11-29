@@ -1,5 +1,6 @@
-import { Trash2 } from 'lucide-react';
+import { Images, Trash2 } from 'lucide-react';
 import { useRef, useState } from 'react';
+import MediaPickerDialog from '@/components/media/media-picker-dialog';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -11,7 +12,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { uploadImage } from '@/lib/cloudinary';
+import { uploadToLibrary } from '@/lib/cloudinary';
 
 export type ImageValues = {
     src: string;
@@ -57,6 +58,7 @@ export default function ImageDialog({
     const [previewFailed, setPreviewFailed] = useState(false);
     // Editing keeps the current image; replacing it is opt-in.
     const [replacing, setReplacing] = useState(!editing);
+    const [picking, setPicking] = useState(false);
 
     const url = src.trim();
 
@@ -72,18 +74,18 @@ export default function ImageDialog({
         setFileName(file.name);
 
         try {
-            const data = await uploadImage(file);
-            const uploaded = data.secure_url as string;
+            const media = await uploadToLibrary(file, { imagesOnly: true });
 
-            onUploaded?.(uploaded);
-            setSrc(uploaded);
+            onUploaded?.(media.url);
+            setSrc(media.url);
             setPreviewFailed(false);
-            setSize({
-                width: typeof data.width === 'number' ? data.width : null,
-                height: typeof data.height === 'number' ? data.height : null,
-            });
-        } catch {
-            setError('Upload failed. Please try again.');
+            setSize({ width: media.width, height: media.height });
+        } catch (e) {
+            setError(
+                e instanceof Error && e.message
+                    ? e.message
+                    : 'Upload failed. Please try again.',
+            );
         } finally {
             setUploading(false);
 
@@ -115,6 +117,28 @@ export default function ImageDialog({
         });
     }
 
+    if (picking) {
+        return (
+            <MediaPickerDialog
+                imagesOnly
+                title="Choose an image"
+                onClose={() => setPicking(false)}
+                onSelect={(media) => {
+                    setPicking(false);
+                    setSrc(media.url);
+                    setPreviewFailed(false);
+                    setFileName(media.name);
+                    setSize({ width: media.width, height: media.height });
+
+                    // Keep alt text the author already wrote.
+                    if (media.alt && !alt.trim()) {
+                        setAlt(media.alt);
+                    }
+                }}
+            />
+        );
+    }
+
     return (
         <Dialog open onOpenChange={(open) => !open && onClose()}>
             <DialogContent
@@ -129,7 +153,7 @@ export default function ImageDialog({
                     <DialogDescription>
                         {editing
                             ? 'Change the description or caption. Replace the image only if you need to.'
-                            : 'Upload an image or paste its URL.'}
+                            : 'Upload an image, reuse one from Files, or paste its URL.'}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -179,6 +203,15 @@ export default function ImageDialog({
                                         {uploading
                                             ? 'Uploading…'
                                             : 'Choose file'}
+                                    </Button>
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="sm"
+                                        disabled={uploading}
+                                        onClick={() => setPicking(true)}
+                                    >
+                                        <Images /> Choose from Files
                                     </Button>
                                     <span className="truncate text-xs text-muted-foreground">
                                         {fileName || 'No file chosen'}

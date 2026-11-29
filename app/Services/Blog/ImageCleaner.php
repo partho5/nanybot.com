@@ -3,8 +3,11 @@
 namespace App\Services\Blog;
 
 use App\Models\Article;
+use App\Models\Media;
 use App\Models\User;
 use App\Services\CloudinaryService;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 /**
  * Removes images from Cloudinary once nothing on the site uses them any more.
@@ -12,7 +15,8 @@ use App\Services\CloudinaryService;
  * Callers pass candidate URLs after the new state is saved; an image is only
  * deleted when no article body, featured image or avatar still points at it,
  * so a URL reused elsewhere (or submitted by a client) can never take down
- * a live image. Only images in our own Cloudinary cloud are ever touched.
+ * a live image. Only images in our own Cloudinary cloud are ever touched, and
+ * never one in the Files library: those stay until someone deletes them there.
  */
 class ImageCleaner
 {
@@ -52,7 +56,7 @@ class ImageCleaner
             }
             $done[$id] = true;
 
-            if (! $this->isReferenced($id)) {
+            if (! Media::where('public_id', $id)->exists() && ! $this->isReferenced($id)) {
                 $this->cloudinary->delete($url);
             }
         }
@@ -65,15 +69,39 @@ class ImageCleaner
         return $cloud && str_contains($url, "res.cloudinary.com/{$cloud}/image/upload/");
     }
 
-    private function isReferenced(string $publicId): bool
+    public function isReferenced(string $publicId): bool
     {
-        $needle = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $publicId).'%';
+        return $this->articlesUsingQuery($publicId)->exists() || $this->avatarsUsing($publicId) > 0;
+    }
+
+    /**
+     * Articles whose body or featured image points at this asset.
+     *
+     * @return Collection<int, Article>
+     */
+    public function articlesUsing(string $publicId): Collection
+    {
+        return $this->articlesUsingQuery($publicId)->orderBy('title')->get(['id', 'title', 'slug', 'status', 'author_id']);
+    }
+
+    public function avatarsUsing(string $publicId): int
+    {
+        return User::query()->where('avatar', 'like', $this->like($publicId))->count();
+    }
+
+    /** @return Builder<Article> */
+    private function articlesUsingQuery(string $publicId)
+    {
+        $needle = $this->like($publicId);
 
         return Article::query()
             ->where(fn ($q) => $q->where('body', 'like', $needle)
                 ->orWhere('body_html', 'like', $needle)
-                ->orWhere('featured_image', 'like', $needle))
-            ->exists()
-            || User::query()->where('avatar', 'like', $needle)->exists();
+                ->orWhere('featured_image', 'like', $needle));
+    }
+
+    private function like(string $publicId): string
+    {
+        return '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $publicId).'%';
     }
 }

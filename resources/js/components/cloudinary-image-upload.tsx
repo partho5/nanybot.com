@@ -1,8 +1,10 @@
-import { ImageIcon, Loader2, X } from 'lucide-react';
+import { ImageIcon, Images, Loader2, X } from 'lucide-react';
 import { useRef, useState } from 'react';
+import MediaPickerDialog from '@/components/media/media-picker-dialog';
 import { Button } from '@/components/ui/button';
-import { uploadImage } from '@/lib/cloudinary';
+import { uploadImage, uploadToLibrary } from '@/lib/cloudinary';
 import { cn } from '@/lib/utils';
+import type { MediaFile } from '@/types/media';
 
 interface Props {
     value: string;
@@ -12,6 +14,10 @@ interface Props {
     disabled?: boolean;
     aspectHint?: string;
     className?: string;
+    /** Add uploads to the Files library and offer picking from it (not for avatars). */
+    library?: boolean;
+    /** A file picked from the library (its default alt text comes with it). */
+    onPicked?: (file: MediaFile) => void;
 }
 
 export default function CloudinaryImageUpload({
@@ -21,8 +27,11 @@ export default function CloudinaryImageUpload({
     disabled,
     aspectHint,
     className,
+    library = false,
+    onPicked,
 }: Props) {
     const [uploading, setUploading] = useState(false);
+    const [picking, setPicking] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -36,11 +45,17 @@ export default function CloudinaryImageUpload({
         setError(null);
 
         try {
-            const data = await uploadImage(file);
-            onUploaded?.(data.secure_url as string);
-            onChange(data.secure_url as string);
-        } catch {
-            setError('Upload failed. Please try again.');
+            const url = library
+                ? (await uploadToLibrary(file, { imagesOnly: true })).url
+                : (await uploadImage(file)).secure_url;
+            onUploaded?.(url);
+            onChange(url);
+        } catch (e) {
+            setError(
+                e instanceof Error && e.message
+                    ? e.message
+                    : 'Upload failed. Please try again.',
+            );
         } finally {
             setUploading(false);
             if (inputRef.current) {
@@ -88,6 +103,17 @@ export default function CloudinaryImageUpload({
                         </>
                     )}
                 </Button>
+                {library && (
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        disabled={disabled || uploading}
+                        onClick={() => setPicking(true)}
+                    >
+                        <Images /> Choose from Files
+                    </Button>
+                )}
                 {aspectHint && !value && (
                     <p className="text-[11px] text-muted-foreground">
                         Recommended: {aspectHint} ratio
@@ -97,6 +123,19 @@ export default function CloudinaryImageUpload({
                     <p className="text-[11px] text-destructive">{error}</p>
                 )}
             </div>
+
+            {picking && (
+                <MediaPickerDialog
+                    imagesOnly
+                    title="Choose an image"
+                    onClose={() => setPicking(false)}
+                    onSelect={(file) => {
+                        setPicking(false);
+                        onChange(file.url);
+                        onPicked?.(file);
+                    }}
+                />
+            )}
 
             <input
                 ref={inputRef}

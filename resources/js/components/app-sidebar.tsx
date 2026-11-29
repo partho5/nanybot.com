@@ -3,6 +3,7 @@ import {
     ExternalLink,
     FileText,
     FolderTree,
+    Images,
     KeyRound,
     Tags,
     UserCircle,
@@ -24,6 +25,7 @@ import {
 import { index as apiKeys } from '@/routes/admin/api-keys';
 import { index as articles } from '@/routes/admin/articles';
 import { index as categories } from '@/routes/admin/categories';
+import { index as files } from '@/routes/admin/files';
 import { index as tags } from '@/routes/admin/tags';
 import { edit as editUser, index as users } from '@/routes/admin/users';
 import { index as blog } from '@/routes/blog';
@@ -49,13 +51,18 @@ export function AppSidebar() {
     const mainNavItems: NavItem[] = auth.user.is_admin
         ? [
               { title: 'Articles', href: articles(), icon: FileText },
+              { title: 'Files', href: files(), icon: Images },
               { title: 'Categories', href: categories(), icon: FolderTree },
               { title: 'Tags', href: tags(), icon: Tags },
               { title: 'Authors', href: users(), icon: Users },
               myProfile,
               { title: 'API Keys', href: apiKeys(), icon: KeyRound },
           ]
-        : [{ title: 'Articles', href: articles(), icon: FileText }, myProfile];
+        : [
+              { title: 'Articles', href: articles(), icon: FileText },
+              { title: 'Files', href: files(), icon: Images },
+              myProfile,
+          ];
 
     return (
         <Sidebar collapsible="icon" variant="inset">

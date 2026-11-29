@@ -19,6 +19,13 @@ export default function FeaturedImageSection({
                     value={form.data.featured_image}
                     onChange={(url) => form.setData('featured_image', url)}
                     onUploaded={onUploaded}
+                    library
+                    onPicked={(file) => {
+                        // Keep alt text the author already wrote.
+                        if (file.alt && !form.data.featured_image_alt.trim()) {
+                            form.setData('featured_image_alt', file.alt);
+                        }
+                    }}
                     aspectHint="16:9"
                     disabled={form.processing}
                 />

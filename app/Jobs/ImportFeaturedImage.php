@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Models\Article;
 use App\Services\Blog\ArticleWriter;
+use App\Services\Blog\MediaLibrary;
 use App\Services\CloudinaryService;
 use App\Support\PublicUrl;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -70,5 +71,8 @@ class ImportFeaturedImage implements ShouldQueue
         }
 
         $writer->save($article, ['featured_image' => $uploaded[0]]);
+
+        // Into the Files library, so the image can be reused by other articles.
+        app(MediaLibrary::class)->recordUrl($uploaded[0], $article->author_id, $uploaded[1] ?: null, $uploaded[2] ?: null);
     }
 }
