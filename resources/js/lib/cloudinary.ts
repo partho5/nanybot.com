@@ -1,13 +1,9 @@
+import { xsrfToken } from '@/lib/http';
+
 export interface CloudinaryUpload {
     secure_url: string;
     width?: number;
     height?: number;
-}
-
-function xsrfToken(): string {
-    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
-
-    return match ? decodeURIComponent(match[1]) : '';
 }
 
 /** Upload through the signed preset: the server signs, the browser sends the file straight to Cloudinary. */

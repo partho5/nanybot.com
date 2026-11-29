@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import NativeSelect from '@/components/admin/native-select';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -11,13 +12,18 @@ import type {
 import type { ArticleFormState } from './form-utils';
 import { timeAgo } from './form-utils';
 import SidebarSection from './sidebar-section';
-import UnsavedIndicator from './unsaved-indicator';
 
 type Props = {
     form: ArticleFormState;
     article?: ArticleDetail;
     statuses: StatusOption[];
     submitLabel: string;
+    /** Save state shown beside the button (saving / saved / unsaved). */
+    status: ReactNode;
+    /** Latest save time, including autosaves. */
+    savedAt?: string;
+    /** Preview of the saved version, once the article exists. */
+    previewUrl?: string;
     onCancel: () => void;
     onPreview: () => void;
 };
@@ -28,6 +34,9 @@ export default function PublishSection({
     article,
     statuses,
     submitLabel,
+    status,
+    savedAt,
+    previewUrl,
     onCancel,
     onPreview,
 }: Props) {
@@ -79,7 +88,7 @@ export default function PublishSection({
                 <Button type="submit" disabled={form.processing}>
                     {submitLabel}
                 </Button>
-                {form.isDirty && <UnsavedIndicator />}
+                {status}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -91,13 +100,9 @@ export default function PublishSection({
                 >
                     Preview
                 </Button>
-                {article && (
+                {previewUrl && (
                     <Button type="button" variant="ghost" size="sm" asChild>
-                        <a
-                            href={article.preview_url}
-                            target="_blank"
-                            rel="noopener"
-                        >
+                        <a href={previewUrl} target="_blank" rel="noopener">
                             Preview saved version
                         </a>
                     </Button>
@@ -116,12 +121,12 @@ export default function PublishSection({
             </div>
 
             <div className="flex items-center justify-between gap-3 border-t pt-3">
-                {article ? (
+                {savedAt ? (
                     <p
                         className="text-xs text-muted-foreground"
-                        title={new Date(article.updated_at).toLocaleString()}
+                        title={new Date(savedAt).toLocaleString()}
                     >
-                        Last saved {timeAgo(article.updated_at)}
+                        Last saved {timeAgo(savedAt)}
                     </p>
                 ) : (
                     <p className="text-xs text-muted-foreground">

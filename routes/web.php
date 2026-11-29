@@ -25,6 +25,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Unsaved preview: POSTed from the editor into a new tab, never persisted or cached.
         Route::post('articles/preview', [BlogController::class, 'previewUnsaved'])->middleware('throttle:60,1')->name('articles.preview.unsaved');
         Route::get('articles/{article}/preview', [BlogController::class, 'preview'])->name('articles.preview');
+        // Background autosave of drafts (JSON, no redirect).
+        Route::post('articles/autosave', [ArticleController::class, 'autosaveStore'])->middleware('throttle:120,1')->name('articles.autosave.store');
+        Route::put('articles/{article}/autosave', [ArticleController::class, 'autosaveUpdate'])->middleware('throttle:120,1')->name('articles.autosave.update');
         Route::resource('articles', ArticleController::class)->except('show');
 
         // Admins manage everyone; authors may edit only their own profile (checked in the controller).

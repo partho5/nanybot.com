@@ -179,6 +179,60 @@ class ArticleController extends Controller
         return redirect()->route('admin.articles.edit', $article);
     }
 
+    /**
+     * Background autosave of a new draft. Returns JSON instead of redirecting so
+     * the editor keeps its state; later autosaves go to autosaveUpdate().
+     */
+    public function autosaveStore(SaveArticleRequest $request): JsonResponse
+    {
+        $data = $this->autosaveData($request);
+        $data['author_id'] = $this->resolveAuthorId($request->user(), $data['author_id'] ?? null, null);
+
+        return $this->autosaved($this->writer->save(new Article, $data));
+    }
+
+    /** Background autosave of an existing draft. Published and scheduled articles never autosave. */
+    public function autosaveUpdate(SaveArticleRequest $request, Article $article): JsonResponse
+    {
+        abort_unless($article->status === ArticleStatus::Draft, 409, 'Only drafts are autosaved.');
+
+        $data = $this->autosaveData($request);
+
+        if (array_key_exists('author_id', $data)) {
+            $data['author_id'] = $this->resolveAuthorId($request->user(), $data['author_id'], $article);
+        }
+
+        return $this->autosaved($this->writer->save($article, $data));
+    }
+
+    /**
+     * Autosave only ever writes drafts. Images uploaded this session are left
+     * alone: one may be uploaded but not yet inserted when an autosave fires.
+     *
+     * @return array<string, mixed>
+     */
+    private function autosaveData(SaveArticleRequest $request): array
+    {
+        $data = $request->validated();
+
+        abort_unless(($data['status'] ?? null) === ArticleStatus::Draft->value, 409, 'Only drafts are autosaved.');
+
+        unset($data['uploaded_images']);
+
+        return $data;
+    }
+
+    private function autosaved(Article $article): JsonResponse
+    {
+        return response()->json([
+            'slug' => $article->slug,
+            'updated_at' => $article->updated_at?->toIso8601String(),
+            'edit_url' => route('admin.articles.edit', $article),
+            'autosave_url' => route('admin.articles.autosave.update', $article),
+            'preview_url' => route('admin.articles.preview', $article),
+        ]);
+    }
+
     public function destroy(Article $article): RedirectResponse
     {
         Gate::authorize('delete', $article);
