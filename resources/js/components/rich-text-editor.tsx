@@ -940,6 +940,27 @@ export default function RichTextEditor({
         setImageDialog(null);
     }
 
+    // Safety net: a click on the box's own empty space (the wrapper, or the
+    // EditorContent div directly inside it) puts the cursor at the end. Clicks on
+    // content, node views, images, the bubble menu (both sit deeper inside the
+    // wrapper) and drags keep their normal behaviour.
+    function focusEndOnEmptyClick(e: React.MouseEvent<HTMLDivElement>) {
+        if (!editor || disabled || !editor.isEditable || e.button !== 0) {
+            return;
+        }
+
+        const target = e.target as Node;
+        const isEmptySpace =
+            target === e.currentTarget || target.parentNode === e.currentTarget;
+
+        if (!isEmptySpace) {
+            return;
+        }
+
+        e.preventDefault();
+        editor.chain().focus('end').run();
+    }
+
     return (
         <div
             className={`tiptap-editor rounded-md border border-input bg-card text-sm ${disabled ? 'pointer-events-none opacity-50' : ''}`}
@@ -987,9 +1008,14 @@ export default function RichTextEditor({
                 </button>
             </BubbleMenu>
             <div
-                className={`rounded-b-md focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-1 ${tall ? 'min-h-[32rem] lg:min-h-[calc(100svh-14rem)] [&_.ProseMirror]:min-h-[inherit]!' : 'max-h-[60vh] min-h-48 overflow-y-auto'}`}
+                className={`rounded-b-md focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-1 ${tall ? 'flex min-h-[32rem] flex-col lg:min-h-[calc(100svh-14rem)] [&_.ProseMirror]:flex-1' : 'max-h-[60vh] min-h-48 overflow-y-auto'}`}
+                onMouseDown={focusEndOnEmptyClick}
             >
-                <EditorContent editor={editor} placeholder={placeholder} />
+                <EditorContent
+                    editor={editor}
+                    placeholder={placeholder}
+                    className={tall ? 'flex flex-1 flex-col' : undefined}
+                />
             </div>
             {imageDialog && (
                 <ImageDialog
