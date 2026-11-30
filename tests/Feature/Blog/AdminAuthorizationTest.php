@@ -116,7 +116,7 @@ class AdminAuthorizationTest extends TestCase
 
         $this->get('/admin/articles')->assertInertia(fn (Assert $page) => $page->component('admin/articles/index')->where('isAdmin', true));
         $this->get('/admin/users')->assertInertia(fn (Assert $page) => $page->component('admin/users'));
-        $this->get('/admin/api-keys')->assertInertia(fn (Assert $page) => $page->component('admin/api-keys'));
+        $this->get('/admin/api-keys')->assertInertia(fn (Assert $page) => $page->component('admin/api-keys')->where('webhookUrl', route('api.articles.store')));
     }
 
     public function test_author_sees_the_article_screens_and_only_their_own_articles(): void

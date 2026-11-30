@@ -30,6 +30,7 @@ class ApiKeyController extends Controller
                 ])
                 ->all(),
             'users' => User::orderBy('name')->get(['id', 'name'])->toArray(),
+            'webhookUrl' => route('api.articles.store'),
         ]);
     }
 

@@ -28,11 +28,13 @@ type ApiKeyRow = {
 type Props = {
     apiKeys: ApiKeyRow[];
     users: { id: number; name: string }[];
+    webhookUrl: string;
 };
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'API Keys', href: index() }];
 
-const exampleRequest = `curl -X POST https://YOUR-DOMAIN/api/v1/articles \\
+function exampleRequest(webhookUrl: string) {
+    return `curl -X POST ${webhookUrl} \\
   -H "Authorization: Bearer <your-key>" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -44,6 +46,7 @@ const exampleRequest = `curl -X POST https://YOUR-DOMAIN/api/v1/articles \\
     "status": "draft",
     "external_id": "my-system-123"
   }'`;
+}
 
 function formatDate(value: string | null) {
     return value ? new Date(value).toLocaleString() : null;
@@ -78,7 +81,7 @@ function NewKeyBox({ apiKey }: { apiKey: { name: string; key: string } }) {
     );
 }
 
-export default function ApiKeys({ apiKeys, users }: Props) {
+export default function ApiKeys({ apiKeys, users, webhookUrl }: Props) {
     const { flash, props } = usePage();
     const auth = props.auth;
     const newKey = flash?.api_key;
@@ -218,7 +221,7 @@ export default function ApiKeys({ apiKeys, users }: Props) {
                             .
                         </p>
                         <pre className="overflow-x-auto rounded-md border bg-muted p-3 text-xs">
-                            {exampleRequest}
+                            {exampleRequest(webhookUrl)}
                         </pre>
                     </AlertDescription>
                 </Alert>
