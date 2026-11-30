@@ -118,14 +118,14 @@ class DocPageWriter
      */
     private function processBody(DocPage $page, array $data): array
     {
-        if (! array_key_exists('body', $data)) {
-            if ($page->exists) {
-                return $data;
-            }
-            $data['body'] = '';
+        if (! array_key_exists('body', $data) && $page->exists) {
+            return $data;
         }
 
-        $processed = $this->processor->process((string) $data['body']);
+        // Laravel turns an empty string into null before validation, so null means "empty".
+        $data['body'] = (string) ($data['body'] ?? '');
+
+        $processed = $this->processor->process($data['body']);
         $data['body_html'] = $processed->html;
         $data['toc'] = $processed->toc;
         $data['word_count'] = $processed->wordCount;

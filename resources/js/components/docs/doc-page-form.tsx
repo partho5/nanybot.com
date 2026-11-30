@@ -59,18 +59,6 @@ const LEAVE_MESSAGE = 'You have unsaved changes. Leave this page anyway?';
 /** Quiet period after the last edit before a draft autosaves (same as articles). */
 const AUTOSAVE_DELAY_MS = 3000;
 
-/**
- * The structure every new page opens with. It is part of the form's initial
- * state (see useForm below), so it is never an edit by itself.
- */
-const PAGE_STARTER = [
-    '<h2>Before you start</h2><p></p>',
-    '<h2>Steps</h2><ol><li><p></p></li></ol>',
-    '<h2>Result</h2><p></p>',
-    '<h2>Troubleshooting</h2><p></p>',
-    '<h2>Related pages</h2><p></p>',
-].join('');
-
 /** Visible text of an editor body, without markup. */
 function bodyText(body: string): string {
     return body
@@ -86,14 +74,6 @@ function isBlankBody(body: string): boolean {
     );
 }
 
-/** True while the body is still only the starter headings: nothing the author wrote. */
-function isStarterOnly(body: string): boolean {
-    return (
-        bodyText(body) === bodyText(PAGE_STARTER) &&
-        !/<(img|iframe)|data-type="youtube"/.test(body)
-    );
-}
-
 /** Form state → request payload, shared by manual saves and autosave. */
 function toPayload(data: DocPageFormData) {
     return {
@@ -104,8 +84,7 @@ function toPayload(data: DocPageFormData) {
         doc_category_id: data.doc_category_id
             ? Number(data.doc_category_id)
             : null,
-        // An untouched starter is not content: never store it as the page body.
-        body: isStarterOnly(data.body) ? '' : data.body,
+        body: data.body,
     };
 }
 
@@ -125,8 +104,7 @@ export default function DocPageForm({
         ),
         lead: page?.lead ?? '',
         meta_description: page?.meta_description ?? '',
-        // New pages open with the starter; it is part of the initial state, so it is not an edit.
-        body: page ? page.body : PAGE_STARTER,
+        body: page ? page.body : '',
         status: page?.status ?? 'draft',
         show_on_home: page?.show_on_home ?? false,
     });
@@ -171,8 +149,7 @@ export default function DocPageForm({
         (!page || page.status === 'draft') &&
         form.data.title.trim() !== '' &&
         form.data.doc_category_id !== '' &&
-        !isBlankBody(form.data.body) &&
-        !isStarterOnly(form.data.body);
+        !isBlankBody(form.data.body);
 
     async function autosaveOnce(): Promise<void> {
         const { form: f } = latestRef.current;

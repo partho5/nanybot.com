@@ -158,6 +158,18 @@ class DocPageWriterTest extends TestCase
         $this->assertSame([], $page->toc);
     }
 
+    public function test_a_null_body_from_an_empty_form_field_is_saved_as_empty(): void
+    {
+        $page = app(DocPageWriter::class)->save(new DocPage, [
+            'doc_category_id' => $this->category->id,
+            'title' => 'Null body',
+            'body' => null,
+        ]);
+
+        $this->assertSame('', $page->body);
+        $this->assertNotNull($page->body_html);
+    }
+
     public function test_preview_fills_the_model_without_saving(): void
     {
         $before = DocPage::count();
