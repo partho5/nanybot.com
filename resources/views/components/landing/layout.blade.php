@@ -18,7 +18,7 @@
 <meta name="description" content="{{ $seo->description }}">
 <meta name="robots" content="{{ $seo->robots }}">
 <link rel="canonical" href="{{ $seo->canonical }}">
-<meta name="theme-color" content="#EFEBE2">
+<meta name="theme-color" content="#F0F8FF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nanybot">
 <meta property="og:title" content="{{ $seo->title }}">
