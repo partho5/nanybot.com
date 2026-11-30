@@ -11,7 +11,7 @@ class LandingController extends Controller
     {
         $seo = Seo::make(
             'Nanybot — Repeated tasks automated. For business owners.',
-            'Nanybot builds software that takes over repeated business tasks. Cut cost by 70-80%. Laptop Care and Nany Social, with more on the way.',
+            'Nanybot builds software that takes over repeated business tasks. Cut cost by 70-80%. AI Laptop Solver and Nany Social, with more on the way.',
             route('home'),
         );
 

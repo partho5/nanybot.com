@@ -63,7 +63,7 @@
     <nav aria-label="Software">
       <p class="font-mono text-xs uppercase tracking-wider text-mute">Software</p>
       <ul class="mt-3 space-y-2 text-sm">
-        <li><a class="hover:underline underline-offset-4" href="/ai-laptop-solver/">Laptop Care</a></li>
+        <li><a class="hover:underline underline-offset-4" href="/ai-laptop-solver/">AI Laptop Solver</a></li>
         <li><a class="hover:underline underline-offset-4" href="https://social.nanybot.com/">Nany Social</a></li>
         <li><a class="hover:underline underline-offset-4" href="{{ route('blog.index') }}">Blog</a></li>
       </ul>

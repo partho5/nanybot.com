@@ -32,13 +32,13 @@
             <span>01</span>
             <span class="text-mute group-hover:text-paper/70 text-right">Windows 10/11 &middot; Free + Pro</span>
           </div>
-          <h3 class="mt-12 text-4xl sm:text-5xl font-extrabold tracking-tight">Laptop Care</h3>
+          <h3 class="mt-12 text-4xl sm:text-5xl font-extrabold tracking-tight">AI Laptop Solver</h3>
           <p class="mt-2 font-mono text-sm text-mute group-hover:text-paper/70">AI Laptop Solver</p>
           <p class="mt-6 max-w-md text-lg leading-snug">Scans a slow Windows PC, finds what is dragging it down and fixes it, with every change shown first and undoable.</p>
         </div>
         <div>
           <p class="text-sm"><span class="font-mono uppercase tracking-wider text-xs text-mute group-hover:text-paper/70">Replaces&nbsp;&nbsp;</span>A technician visit to find out why the office PC crawls.</p>
-          <span class="mt-5 flex items-center justify-between border-t border-current pt-4 font-semibold">Open Laptop Care <svg class="w-5 h-5 shrink-0 transition-transform duration-150 group-hover:translate-x-1.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span>
+          <span class="mt-5 flex items-center justify-between border-t border-current pt-4 font-semibold">Open AI Laptop Solver <svg class="w-5 h-5 shrink-0 transition-transform duration-150 group-hover:translate-x-1.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span>
         </div>
       </a>
 

@@ -1,7 +1,7 @@
 # Blog UI upgrade — modern, premium, simple
 
 ## Project goal (source of truth)
-nanybot.com sells workflow software to small-business owners (Laptop Care, Nany Social).
+nanybot.com sells workflow software to small-business owners (AI Laptop Solver, Nany Social).
 The blog exists to (1) rank in search, (2) build trust, (3) send readers to the products.
 The admin exists so a few authors can write and publish with zero friction.
 
