@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ArticleStatus;
 use App\Services\CloudinaryService;
+use App\Support\BodyHtml;
 use Database\Factories\ArticleFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -155,20 +156,7 @@ class Article extends Model
      */
     public function displayBodyHtml(): string
     {
-        $html = $this->body_html ?? '';
-
-        $html = preg_replace_callback(
-            '~<pre><code class="hljs(?: language-([a-z0-9_+-]+))?">.*?</code></pre>~is',
-            fn ($m) => '<div class="code-block"'.(! empty($m[1]) ? ' data-lang="'.e(strtolower($m[1])).'"' : '').'>'.$m[0].'</div>',
-            $html
-        ) ?? $html;
-
-        // Heading permalinks (ids are slugs set by ContentProcessor); shown on hover/focus via CSS.
-        return preg_replace_callback(
-            '~<(h[23]) id="([a-z0-9-]+)">(.*?)</\1>~is',
-            fn ($m) => "<{$m[1]} id=\"{$m[2]}\">{$m[3]} <a href=\"#{$m[2]}\" class=\"h-anchor\" aria-label=\"".e('Link to section: '.trim(html_entity_decode(strip_tags($m[3]), ENT_QUOTES | ENT_HTML5))).'">#</a></'.$m[1].'>',
-            $html
-        ) ?? $html;
+        return BodyHtml::decorate($this->body_html ?? '');
     }
 
     /** Featured image at a given width, cropped to $aspect (default 16:9) when served from Cloudinary. */

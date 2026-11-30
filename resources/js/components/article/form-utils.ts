@@ -164,11 +164,16 @@ export function seoPreview(data: ArticleFormData): SeoPreviewData {
     };
 }
 
-/** Submits the current form to the unsaved-preview route in a new tab (nothing is saved). */
+/**
+ * Submits the current form to the unsaved-preview route in a new tab (nothing is saved).
+ * `idField` names the saved record's id in the request (articles: `article_id`; docs: `page_id`).
+ * Fields are sent as strings, so booleans must be converted by the caller ('1' / '0').
+ */
 export function openUnsavedPreview(
     action: string,
-    data: ArticleFormData,
+    data: object,
     articleId?: number,
+    idField = 'article_id',
 ): void {
     const token =
         document
@@ -178,22 +183,22 @@ export function openUnsavedPreview(
     const fields: [string, string][] = [['_token', token]];
 
     if (articleId) {
-        fields.push(['article_id', String(articleId)]);
+        fields.push([idField, String(articleId)]);
     }
 
-    const { tags, ...rest } = data;
+    const { tags, ...rest } = data as Record<string, unknown>;
 
     for (const [key, value] of Object.entries(rest)) {
         // publish_at is a local datetime-local value; send it as an ISO instant like a real save.
         fields.push([
             key,
             key === 'publish_at' && value
-                ? new Date(value).toISOString()
+                ? new Date(String(value)).toISOString()
                 : String(value ?? ''),
         ]);
     }
 
-    for (const tag of parseTags(tags)) {
+    for (const tag of parseTags(typeof tags === 'string' ? tags : '')) {
         fields.push(['tags[]', tag]);
     }
 

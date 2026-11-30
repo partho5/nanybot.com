@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Category;
+use App\Models\DocPage;
+use App\Models\DocProduct;
 use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Http\Response;
@@ -55,6 +57,8 @@ class SitemapController extends Controller
             ]);
         }
 
+        array_push($urls, ...$this->docEntries());
+
         // Taxonomy and author archives: only those with at least one published article.
         $lastmodBy = fn (string $column) => $articles->groupBy($column)->map(fn ($group) => $group->max('updated_at'));
 
@@ -81,6 +85,50 @@ class SitemapController extends Controller
         $xml = view('sitemap', ['urls' => $urls])->render();
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=utf-8']);
+    }
+
+    /**
+     * Docs hub, each visible product's home, and each published page of a visible product.
+     * Two queries: the products, then their published pages (product slug eager-loaded for the URL).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function docEntries(): array
+    {
+        $products = DocProduct::query()
+            ->visible()
+            ->orderBy('position')
+            ->get(['id', 'slug', 'updated_at']);
+
+        if ($products->isEmpty()) {
+            return [];
+        }
+
+        $pages = DocPage::query()
+            ->published()
+            ->whereIn('doc_product_id', $products->modelKeys())
+            ->with('product:id,slug')
+            ->select(['id', 'doc_product_id', 'slug', 'updated_at'])
+            ->orderBy('position')
+            ->get();
+
+        $pagesByProduct = $pages->groupBy('doc_product_id');
+
+        $entries = [
+            $this->entry(route('docs.index'), $pages->max('updated_at') ?? $products->max('updated_at'), 'weekly', '0.6'),
+        ];
+
+        foreach ($products as $product) {
+            $productPages = $pagesByProduct->get($product->id, collect());
+
+            $entries[] = $this->entry($product->url(), $productPages->max('updated_at') ?? $product->updated_at, 'weekly', '0.6');
+
+            foreach ($productPages as $page) {
+                $entries[] = $this->entry($page->url(), $page->updated_at, 'weekly', '0.7');
+            }
+        }
+
+        return $entries;
     }
 
     /** @return array<string, mixed> */

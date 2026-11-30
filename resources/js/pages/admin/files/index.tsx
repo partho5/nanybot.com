@@ -301,7 +301,10 @@ function FileDetails({
     }, [file.id]);
 
     const inUse =
-        used !== null && (used.articles.length > 0 || used.avatars > 0);
+        used !== null &&
+        (used.articles.length > 0 ||
+            used.doc_pages.length > 0 ||
+            used.avatars > 0);
     const changed =
         name !== (file.original_filename ?? '') || alt !== (file.alt ?? '');
 
@@ -341,7 +344,11 @@ function FileDetails({
                 .catch(() => null);
 
             if (json?.articles) {
-                setUsed({ articles: json.articles, avatars: json.avatars });
+                setUsed({
+                    articles: json.articles,
+                    doc_pages: json.doc_pages ?? [],
+                    avatars: json.avatars,
+                });
             }
 
             setConfirming(false);
@@ -515,6 +522,35 @@ function FileDetails({
                                     </li>
                                 )}
                             </ul>
+                        )}
+                        {used !== null && used.doc_pages.length > 0 && (
+                            <div className="space-y-1 pt-2">
+                                <h4 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                                    Docs pages
+                                </h4>
+                                <ul className="space-y-1 text-sm">
+                                    {used.doc_pages.map((p) => (
+                                        <li key={p.id}>
+                                            {p.edit_url ? (
+                                                <a
+                                                    href={p.edit_url}
+                                                    className="underline underline-offset-2"
+                                                >
+                                                    {p.title}
+                                                </a>
+                                            ) : (
+                                                p.title
+                                            )}
+                                            {p.product && (
+                                                <span className="text-muted-foreground">
+                                                    {' '}
+                                                    · {p.product}
+                                                </span>
+                                            )}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         )}
                     </div>
 

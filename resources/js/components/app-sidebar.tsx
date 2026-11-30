@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
+    BookOpen,
     ExternalLink,
     FileText,
     FolderTree,
@@ -25,16 +26,23 @@ import {
 import { index as apiKeys } from '@/routes/admin/api-keys';
 import { index as articles } from '@/routes/admin/articles';
 import { index as categories } from '@/routes/admin/categories';
+import { index as adminDocs } from '@/routes/admin/docs';
 import { index as files } from '@/routes/admin/files';
 import { index as tags } from '@/routes/admin/tags';
 import { edit as editUser, index as users } from '@/routes/admin/users';
 import { index as blog } from '@/routes/blog';
+import { index as docs } from '@/routes/docs';
 import type { NavItem } from '@/types';
 
 const footerNavItems: NavItem[] = [
     {
         title: 'View blog',
         href: blog(),
+        icon: ExternalLink,
+    },
+    {
+        title: 'View docs',
+        href: docs(),
         icon: ExternalLink,
     },
 ];
@@ -51,6 +59,7 @@ export function AppSidebar() {
     const mainNavItems: NavItem[] = auth.user.is_admin
         ? [
               { title: 'Articles', href: articles(), icon: FileText },
+              { title: 'Docs', href: adminDocs(), icon: BookOpen },
               { title: 'Files', href: files(), icon: Images },
               { title: 'Categories', href: categories(), icon: FolderTree },
               { title: 'Tags', href: tags(), icon: Tags },

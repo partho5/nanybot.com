@@ -25,5 +25,11 @@ export type MediaPage = {
 
 export type MediaUsage = {
     articles: { title: string; edit_url: string | null }[];
+    doc_pages: {
+        id: number;
+        title: string;
+        product: string | null;
+        edit_url: string | null;
+    }[];
     avatars: number;
 };

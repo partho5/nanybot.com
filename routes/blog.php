@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Blog\BlogController;
+use App\Http\Controllers\Docs\DocsController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LlmsTxtController;
@@ -21,6 +22,16 @@ foreach (array_keys(PageController::PAGES) as $page) {
 Route::get('robots.txt', RobotsController::class)->name('robots');
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('llms.txt', LlmsTxtController::class)->name('llms');
+
+// Docs: one docs site per product. Order matters: `search` must match before `{page}`.
+Route::controller(DocsController::class)->group(function () {
+    Route::get('docs', 'hub')->name('docs.index');
+    Route::get('docs/{product:slug}', 'product')->where('product', '[^/.]+')->name('docs.product');
+    Route::get('docs/{product:slug}/search', 'search')->where('product', '[^/.]+')->middleware('throttle:60,1')->name('docs.search');
+    Route::get('docs/{product:slug}/llms-full.txt', 'llmsFull')->where('product', '[^/.]+')->name('docs.llms-full');
+    Route::get('docs/{product:slug}/{page:slug}.md', 'markdown')->where(['product' => '[^/.]+', 'page' => '[^/.]+'])->scopeBindings()->name('docs.page.markdown');
+    Route::get('docs/{product:slug}/{page:slug}', 'show')->where(['product' => '[^/.]+', 'page' => '[^/.]+'])->scopeBindings()->name('docs.page');
+});
 
 Route::prefix('blog')->group(function () {
     Route::get('/', [BlogController::class, 'index'])->name('blog.index');

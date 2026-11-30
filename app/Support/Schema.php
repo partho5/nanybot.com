@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Article;
+use App\Models\DocProduct;
 use App\Models\User;
 
 /**
@@ -89,6 +90,23 @@ class Schema
             'timeRequired' => "PT{$article->read_time_minutes}M",
             'inLanguage' => 'en',
             'speakable' => ['@type' => 'SpeakableSpecification', 'cssSelector' => ['h1', '.article-excerpt']],
+        ]);
+    }
+
+    /** The product a docs site documents. Empty facts are left out. */
+    public static function softwareApplication(DocProduct $product): array
+    {
+        $site = trim((string) $product->website_url);
+
+        return array_filter([
+            '@type' => 'SoftwareApplication',
+            '@id' => $product->url().'#software',
+            'name' => $product->name,
+            'description' => trim((string) ($product->description ?: $product->intro)) ?: null,
+            'url' => $site === '' ? null : (str_starts_with($site, '/') ? url($site) : $site),
+            'applicationCategory' => $product->application_category ?: null,
+            'operatingSystem' => $product->operating_system ?: null,
+            'publisher' => ['@id' => self::base().'/#organization'],
         ]);
     }
 

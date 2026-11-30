@@ -11,6 +11,7 @@ use App\Models\Tag;
 use App\Models\User;
 use App\Models\UsernameRedirect;
 use App\Services\Blog\ArticleWriter;
+use App\Support\Markdown;
 use App\Support\Schema;
 use App\Support\Seo;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -23,7 +24,6 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
-use League\HTMLToMarkdown\HtmlConverter;
 
 class BlogController extends Controller
 {
@@ -180,8 +180,7 @@ class BlogController extends Controller
         abort_unless($article->isPublished(), 404);
         $article->load('author:id,name,username', 'category:id,name,slug', 'tags:id,name,slug');
 
-        $body = (new HtmlConverter(['strip_tags' => true, 'header_style' => 'atx', 'remove_nodes' => 'iframe script style']))
-            ->convert($article->body_html ?? '');
+        $body = Markdown::fromHtml($article->body_html);
 
         $front = collect([
             'title' => $article->title,

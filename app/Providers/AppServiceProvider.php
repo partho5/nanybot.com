@@ -4,9 +4,13 @@ namespace App\Providers;
 
 use App\Models\Article;
 use App\Models\Category;
+use App\Models\DocCategory;
+use App\Models\DocPage;
+use App\Models\DocProduct;
 use App\Models\Tag;
 use App\Models\User;
 use App\Observers\ArticleObserver;
+use App\Observers\DocPageObserver;
 use App\Observers\FlushPageCacheObserver;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -38,6 +42,9 @@ class AppServiceProvider extends ServiceProvider
         Category::observe(FlushPageCacheObserver::class);
         Tag::observe(FlushPageCacheObserver::class);
         User::observe(FlushPageCacheObserver::class);
+        DocProduct::observe(FlushPageCacheObserver::class);
+        DocCategory::observe(FlushPageCacheObserver::class);
+        DocPage::observe(DocPageObserver::class);
 
         // Webhook limiter: per API key (hashed token), falling back to IP.
         RateLimiter::for('webhook', fn (Request $request) => Limit::perMinute(config('blog.webhook.rate_limit_per_minute'))

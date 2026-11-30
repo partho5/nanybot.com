@@ -3,11 +3,16 @@
 use App\Http\Controllers\Admin\ApiKeyController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\Docs\DocCategoryController;
+use App\Http\Controllers\Admin\Docs\DocPageController;
+use App\Http\Controllers\Admin\Docs\DocProductController;
+use App\Http\Controllers\Admin\Docs\DocsAdminController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\UploadSignatureController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Blog\BlogController;
+use App\Http\Controllers\Docs\DocsController;
 use Illuminate\Support\Facades\Route;
 
 // The public site (/, /blog, ...) lives in routes/blog.php.
@@ -43,6 +48,33 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('users', UserController::class)->only(['edit', 'update']);
 
         Route::middleware('admin')->group(function () {
+            // Docs previews: saved (by id, since slugs are only unique per product) and unsaved (POSTed, never persisted).
+            Route::get('docs/pages/{page:id}/preview', [DocsController::class, 'preview'])->name('docs.pages.preview');
+            Route::post('docs/pages/preview', [DocsController::class, 'previewUnsaved'])->middleware('throttle:60,1')->name('docs.pages.preview.unsaved');
+
+            // Docs admin. Everything is bound by id: slugs are unique per product only.
+            // Static segments (create, reorder, autosave) never clash with {page:id}, which is numeric.
+            Route::get('docs', [DocsAdminController::class, 'index'])->name('docs.index');
+
+            Route::post('docs/products', [DocProductController::class, 'store'])->name('docs.products.store');
+            Route::post('docs/products/reorder', [DocProductController::class, 'reorder'])->name('docs.products.reorder');
+            Route::patch('docs/products/{product:id}', [DocProductController::class, 'update'])->whereNumber('product')->name('docs.products.update');
+            Route::delete('docs/products/{product:id}', [DocProductController::class, 'destroy'])->whereNumber('product')->name('docs.products.destroy');
+
+            Route::post('docs/categories', [DocCategoryController::class, 'store'])->name('docs.categories.store');
+            Route::post('docs/categories/reorder', [DocCategoryController::class, 'reorder'])->name('docs.categories.reorder');
+            Route::patch('docs/categories/{category:id}', [DocCategoryController::class, 'update'])->whereNumber('category')->name('docs.categories.update');
+            Route::delete('docs/categories/{category:id}', [DocCategoryController::class, 'destroy'])->whereNumber('category')->name('docs.categories.destroy');
+
+            Route::get('docs/pages/create', [DocPageController::class, 'create'])->name('docs.pages.create');
+            Route::post('docs/pages', [DocPageController::class, 'store'])->name('docs.pages.store');
+            Route::post('docs/pages/reorder', [DocPageController::class, 'reorder'])->name('docs.pages.reorder');
+            Route::post('docs/pages/autosave', [DocPageController::class, 'autosaveStore'])->middleware('throttle:120,1')->name('docs.pages.autosave.store');
+            Route::get('docs/pages/{page:id}/edit', [DocPageController::class, 'edit'])->whereNumber('page')->name('docs.pages.edit');
+            Route::put('docs/pages/{page:id}', [DocPageController::class, 'update'])->whereNumber('page')->name('docs.pages.update');
+            Route::delete('docs/pages/{page:id}', [DocPageController::class, 'destroy'])->whereNumber('page')->name('docs.pages.destroy');
+            Route::put('docs/pages/{page:id}/autosave', [DocPageController::class, 'autosaveUpdate'])->whereNumber('page')->middleware('throttle:120,1')->name('docs.pages.autosave.update');
+
             Route::resource('categories', CategoryController::class)->only(['index', 'store', 'update', 'destroy']);
             Route::resource('tags', TagController::class)->only(['index', 'store', 'update', 'destroy']);
             Route::resource('users', UserController::class)->only(['index', 'store', 'destroy']);

@@ -4,11 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Category;
+use App\Models\DocPage;
+use App\Models\DocProduct;
 use Illuminate\Http\Response;
+use Illuminate\Support\Collection;
 
 /** llms.txt: a plain-text index of the site for LLM crawlers. */
 class LlmsTxtController extends Controller
 {
+    private const MAX_DOC_PAGES = 500;
+
     public function __invoke(): Response
     {
         $name = config('blog.name');
@@ -24,6 +29,16 @@ class LlmsTxtController extends Controller
             '- RSS feed: '.route('blog.feed'),
             '- Sitemap: '.route('sitemap'),
         ];
+
+        $products = DocProduct::query()
+            ->visible()
+            ->orderBy('position')
+            ->get(['id', 'name', 'slug', 'description']);
+
+        if ($products->isNotEmpty()) {
+            $lines[] = '- Docs: '.route('docs.index');
+            array_push($lines, ...$this->documentation($products));
+        }
 
         $categories = Category::query()
             ->whereHas('articles', fn ($q) => $q->published())
@@ -74,5 +89,57 @@ class LlmsTxtController extends Controller
         return response(implode("\n", $lines)."\n", 200, [
             'Content-Type' => 'text/plain; charset=utf-8',
         ]);
+    }
+
+    /**
+     * One block per visible product (by position), then its published pages in category and page order.
+     * Pages are capped at MAX_DOC_PAGES across all products, like articles.
+     *
+     * @param  Collection<int, DocProduct>  $products
+     * @return list<string>
+     */
+    private function documentation(Collection $products): array
+    {
+        $pagesByProduct = DocPage::query()
+            ->published()
+            ->whereIn('doc_product_id', $products->modelKeys())
+            ->with('category:id,position')
+            ->select(['id', 'doc_product_id', 'doc_category_id', 'title', 'slug', 'lead', 'position'])
+            ->get()
+            ->groupBy('doc_product_id');
+
+        $lines = ['', '## Documentation'];
+        $budget = self::MAX_DOC_PAGES;
+
+        foreach ($products as $product) {
+            $lines[] = '';
+            $lines[] = "### {$product->name}";
+            $lines[] = '- URL: '.$product->url();
+
+            $description = $this->oneLine($product->description);
+            if ($description !== '') {
+                $lines[] = $description;
+            }
+
+            $lines[] = '- All pages in one file: '.route('docs.llms-full', $product);
+
+            $pages = $pagesByProduct->get($product->id, collect())
+                ->sortBy([['category.position', 'asc'], ['position', 'asc']])
+                ->take($budget);
+            $budget -= $pages->count();
+
+            foreach ($pages as $page) {
+                $lead = str($this->oneLine($page->lead))->limit(200, '')->toString();
+
+                $lines[] = "- [{$page->title}](".route('docs.page.markdown', [$product, $page]).')'.($lead !== '' ? ": {$lead}" : '');
+            }
+        }
+
+        return $lines;
+    }
+
+    private function oneLine(?string $text): string
+    {
+        return trim(preg_replace('/\s+/', ' ', (string) $text));
     }
 }

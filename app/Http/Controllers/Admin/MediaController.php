@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\DocPage;
 use App\Models\Media;
 use App\Services\Blog\ImageCleaner;
 use App\Services\Blog\MediaLibrary;
@@ -113,9 +114,9 @@ class MediaController extends Controller
 
         $usage = $this->usageOf($media, $request);
 
-        if ($usage['articles'] !== [] || $usage['avatars'] > 0) {
+        if ($usage['articles'] !== [] || $usage['doc_pages'] !== [] || $usage['avatars'] > 0) {
             return response()->json([
-                'message' => 'This file is still used. Remove it from these articles first.',
+                'message' => 'This file is still used. Remove it from these articles and doc pages first.',
                 ...$usage,
             ], 409);
         }
@@ -193,7 +194,7 @@ class MediaController extends Controller
         ];
     }
 
-    /** @return array{articles: list<array{title: string, edit_url: string|null}>, avatars: int} */
+    /** @return array{articles: list<array{title: string, edit_url: string|null}>, doc_pages: list<array{id: int, title: string, product: string|null, edit_url: string|null}>, avatars: int} */
     private function usageOf(Media $media, Request $request): array
     {
         $user = $request->user();
@@ -204,6 +205,14 @@ class MediaController extends Controller
                     'title' => $a->title,
                     // Authors may only open their own articles.
                     'edit_url' => $user->can('update', $a) ? route('admin.articles.edit', $a) : null,
+                ])->values()->all(),
+            // Docs are admin-only, so the edit link is shown to admins only.
+            'doc_pages' => $this->usage->docPagesUsing($media->public_id)
+                ->map(fn (DocPage $page) => [
+                    'id' => $page->id,
+                    'title' => $page->title,
+                    'product' => $page->product?->name,
+                    'edit_url' => $user->isAdmin() ? route('admin.docs.pages.edit', $page) : null,
                 ])->values()->all(),
             'avatars' => $this->usage->avatarsUsing($media->public_id),
         ];

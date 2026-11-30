@@ -3,6 +3,7 @@
 namespace App\Services\Blog;
 
 use App\Models\Article;
+use App\Models\DocPage;
 use App\Models\Media;
 use App\Models\User;
 use App\Services\CloudinaryService;
@@ -71,7 +72,9 @@ class ImageCleaner
 
     public function isReferenced(string $publicId): bool
     {
-        return $this->articlesUsingQuery($publicId)->exists() || $this->avatarsUsing($publicId) > 0;
+        return $this->articlesUsingQuery($publicId)->exists()
+            || $this->docPagesUsingQuery($publicId)->exists()
+            || $this->avatarsUsing($publicId) > 0;
     }
 
     /**
@@ -82,6 +85,19 @@ class ImageCleaner
     public function articlesUsing(string $publicId): Collection
     {
         return $this->articlesUsingQuery($publicId)->orderBy('title')->get(['id', 'title', 'slug', 'status', 'author_id']);
+    }
+
+    /**
+     * Docs pages whose body or body_html points at this asset.
+     *
+     * @return Collection<int, DocPage>
+     */
+    public function docPagesUsing(string $publicId): Collection
+    {
+        return $this->docPagesUsingQuery($publicId)
+            ->with('product:id,name')
+            ->orderBy('title')
+            ->get(['id', 'title', 'slug', 'doc_product_id', 'status']);
     }
 
     public function avatarsUsing(string $publicId): int
@@ -98,6 +114,16 @@ class ImageCleaner
             ->where(fn ($q) => $q->where('body', 'like', $needle)
                 ->orWhere('body_html', 'like', $needle)
                 ->orWhere('featured_image', 'like', $needle));
+    }
+
+    /** @return Builder<DocPage> */
+    private function docPagesUsingQuery(string $publicId)
+    {
+        $needle = $this->like($publicId);
+
+        return DocPage::query()
+            ->where(fn ($q) => $q->where('body', 'like', $needle)
+                ->orWhere('body_html', 'like', $needle));
     }
 
     private function like(string $publicId): string
