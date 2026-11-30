@@ -81,6 +81,7 @@ class ContentProcessor
             ->allowElement('mark', ['style'])
             ->allowAttribute('data-type', ['div'])
             ->allowAttribute('data-variant', ['div'])
+            ->allowAttribute('data-align', ['div'])
             ->allowAttribute('data-label', ['div'])
             ->allowAttribute('data-video-id', ['div'])
             ->allowAttribute('data-caption', ['img'])
@@ -380,10 +381,19 @@ class ContentProcessor
         $appHost = parse_url((string) config('app.url'), PHP_URL_HOST);
 
         foreach ($xpath->query('//a[@href]') as $a) {
+            // Link buttons keep the author's choice of tab; plain external links always open in a new one.
+            $isButton = $xpath->query('parent::div[@data-type="link-button"]', $a)->length > 0;
             $host = parse_url($a->getAttribute('href'), PHP_URL_HOST);
-            if ($host && $host !== $appHost) {
+            if (! $isButton && $host && $host !== $appHost) {
                 $a->setAttribute('target', '_blank');
                 $a->setAttribute('rel', 'noopener');
+            }
+
+            if ($isButton && $a->getAttribute('target') !== '_blank') {
+                $a->removeAttribute('target');
+                $a->removeAttribute('rel');
+            } elseif ($isButton) {
+                $a->setAttribute('rel', 'noopener noreferrer');
             }
         }
     }

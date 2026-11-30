@@ -384,6 +384,65 @@ div[data-type='callout'] > :last-child {
     margin-bottom: 0;
 }
 
+/*
+ * Link button: pill with white bold text on a solid fill. Fills are the same
+ * hex values as LINK_BUTTON_COLORS in components/editor/block-palette.ts; they
+ * stay the chosen colour in dark mode.
+ */
+div[data-type='link-button'] {
+    --lb: #00b4dc;
+    margin: 1.25rem 0;
+    text-align: left;
+}
+div[data-type='link-button'][data-align='center'] {
+    text-align: center;
+}
+div[data-type='link-button'][data-variant='blue'] {
+    --lb: #2563eb;
+}
+div[data-type='link-button'][data-variant='green'] {
+    --lb: #15803d;
+}
+div[data-type='link-button'][data-variant='red'] {
+    --lb: #dc2626;
+}
+div[data-type='link-button'][data-variant='orange'] {
+    --lb: #c2410c;
+}
+div[data-type='link-button'][data-variant='purple'] {
+    --lb: #7c3aed;
+}
+div[data-type='link-button'][data-variant='gray'] {
+    --lb: #4b5563;
+}
+div[data-type='link-button'][data-variant='black'] {
+    --lb: #111111;
+}
+div[data-type='link-button'] > a,
+div[data-type='link-button'] > a:visited {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 9999px;
+    background: var(--lb);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: filter 0.15s;
+}
+div[data-type='link-button'] > a:hover {
+    filter: brightness(0.88);
+    text-decoration: none;
+}
+div[data-type='link-button'] > a {
+    cursor: pointer;
+}
+div[data-type='link-button'][data-selected='true'] > a {
+    outline: 2px solid var(--blk-brand);
+    outline-offset: 2px;
+}
+
 div[data-type='section-block'] {
     --label: color-mix(in srgb, var(--blk-panel-fg) 70%, transparent);
     padding: 20px 24px;

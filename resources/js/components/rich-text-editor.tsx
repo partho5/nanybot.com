@@ -13,6 +13,7 @@ import type { Editor } from '@tiptap/react';
 import { BubbleMenu } from '@tiptap/react/menus';
 import StarterKit from '@tiptap/starter-kit';
 import { common, createLowlight } from 'lowlight';
+import { MousePointerClick } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import {
     CALLOUT_VARIANTS,
@@ -24,9 +25,12 @@ import type {
 } from '@/components/editor/block-palette';
 import ImageDialog from '@/components/editor/image-dialog';
 import type { ImageValues } from '@/components/editor/image-dialog';
+import LinkButtonDialog from '@/components/editor/link-button-dialog';
 import MediaPickerDialog from '@/components/media/media-picker-dialog';
 import { Callout } from '@/extensions/callout-extension';
 import { CaptionedImage } from '@/extensions/image-extension';
+import { LinkButton } from '@/extensions/link-button-extension';
+import type { LinkButtonAttrs } from '@/extensions/link-button-extension';
 import { SectionBlock as SectionBlockExt } from '@/extensions/section-block-extension';
 import { Youtube, extractYoutubeId } from '@/extensions/youtube-extension';
 import type { MediaFile } from '@/types/media';
@@ -124,12 +128,15 @@ function Toolbar({
     sticky = false,
     onImage,
     onFile,
+    onLinkButton,
 }: {
     editor: Editor;
     sticky?: boolean;
     /** Opens the image dialog: edits the selected image, or inserts a new one. */
     onImage: () => void;
     onFile: () => void;
+    /** Opens the link button dialog to insert a new button. */
+    onLinkButton: () => void;
 }) {
     const colorRef = useRef<HTMLInputElement>(null);
     const highlightRef = useRef<HTMLInputElement>(null);
@@ -455,6 +462,12 @@ function Toolbar({
                     ▶
                 </ToolbarBtn>
                 <ToolbarBtn
+                    onClick={onLinkButton}
+                    title="Insert link button"
+                >
+                    <MousePointerClick className="size-3.5" />
+                </ToolbarBtn>
+                <ToolbarBtn
                     onClick={() =>
                         editor.chain().focus().toggleCodeBlock().run()
                     }
@@ -734,6 +747,11 @@ export default function RichTextEditor({
         initial: ImageValues | null;
     } | null>(null);
     const [filePicker, setFilePicker] = useState(false);
+    // 'edit' remembers the button's position so Save/Remove act on that node.
+    const [linkDialog, setLinkDialog] = useState<{
+        pos: number | null;
+        initial: LinkButtonAttrs | null;
+    } | null>(null);
 
     const editor = useEditor({
         autofocus: autoFocus ? 'end' : false,
@@ -758,6 +776,10 @@ export default function RichTextEditor({
             Callout,
             SectionBlockExt,
             Youtube,
+            LinkButton.configure({
+                onEdit: (pos, attrs) =>
+                    setLinkDialog({ pos, initial: attrs }),
+            }),
         ],
         content: value,
         editable: !disabled,
@@ -880,6 +902,39 @@ export default function RichTextEditor({
         }
     }
 
+    function closeLinkButton() {
+        setLinkDialog(null);
+        editor?.commands.focus();
+    }
+
+    function applyLinkButton(attrs: LinkButtonAttrs) {
+        if (linkDialog?.pos != null) {
+            editor
+                ?.chain()
+                .focus()
+                .setNodeSelection(linkDialog.pos)
+                .updateAttributes('linkButton', attrs)
+                .run();
+        } else {
+            editor?.chain().focus().insertLinkButton(attrs).run();
+        }
+
+        setLinkDialog(null);
+    }
+
+    function removeLinkButton() {
+        if (linkDialog?.pos != null) {
+            editor
+                ?.chain()
+                .focus()
+                .setNodeSelection(linkDialog.pos)
+                .deleteSelection()
+                .run();
+        }
+
+        setLinkDialog(null);
+    }
+
     function removeImage() {
         editor?.chain().focus().deleteSelection().run();
         setImageDialog(null);
@@ -894,6 +949,9 @@ export default function RichTextEditor({
                 sticky={tall}
                 onImage={openImage}
                 onFile={() => setFilePicker(true)}
+                onLinkButton={() =>
+                    setLinkDialog({ pos: null, initial: null })
+                }
             />
             <BubbleMenu
                 editor={editor}
@@ -940,6 +998,14 @@ export default function RichTextEditor({
                     onRemove={removeImage}
                     onClose={closeImage}
                     onUploaded={onImageUploaded}
+                />
+            )}
+            {linkDialog && (
+                <LinkButtonDialog
+                    initial={linkDialog.initial}
+                    onSubmit={applyLinkButton}
+                    onRemove={removeLinkButton}
+                    onClose={closeLinkButton}
                 />
             )}
             {filePicker && (

@@ -76,3 +76,25 @@ export type SectionVariantKey = keyof typeof SECTION_VARIANTS;
 
 export const BLOCK_MONO =
     "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+
+/**
+ * Link button fills: standard colours that all carry white text. The stored
+ * `data-variant` is the key; the same hex values live in the CSS for the editor
+ * (app.css), the blog (blog.css) and docs (docs.css). Keep the four in sync.
+ */
+export const LINK_BUTTON_COLORS = {
+    cyan: { label: 'Cyan', hex: '#00B4DC' },
+    blue: { label: 'Blue', hex: '#2563EB' },
+    green: { label: 'Green', hex: '#15803D' },
+    red: { label: 'Red', hex: '#DC2626' },
+    orange: { label: 'Orange', hex: '#C2410C' },
+    purple: { label: 'Purple', hex: '#7C3AED' },
+    gray: { label: 'Gray', hex: '#4B5563' },
+    black: { label: 'Black', hex: '#111111' },
+} as const;
+
+export type LinkButtonColorKey = keyof typeof LINK_BUTTON_COLORS;
+
+export type LinkButtonAlign = 'left' | 'center';
+
+export const DEFAULT_LINK_BUTTON_COLOR: LinkButtonColorKey = 'cyan';
