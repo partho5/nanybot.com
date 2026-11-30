@@ -418,8 +418,8 @@ div[data-type='link-button'][data-variant='gray'] {
 div[data-type='link-button'][data-variant='black'] {
     --lb: #111111;
 }
-div[data-type='link-button'] > a,
-div[data-type='link-button'] > a:visited {
+.tiptap-editor div[data-type='link-button'] > a,
+.tiptap-editor div[data-type='link-button'] > a:visited {
     display: inline-block;
     padding: 0.75rem 1.75rem;
     border-radius: 9999px;
@@ -431,14 +431,14 @@ div[data-type='link-button'] > a:visited {
     text-decoration: none;
     transition: filter 0.15s;
 }
-div[data-type='link-button'] > a:hover {
+.tiptap-editor div[data-type='link-button'] > a:hover {
     filter: brightness(0.88);
     text-decoration: none;
 }
-div[data-type='link-button'] > a {
+.tiptap-editor div[data-type='link-button'] > a {
     cursor: pointer;
 }
-div[data-type='link-button'][data-selected='true'] > a {
+.tiptap-editor div[data-type='link-button'][data-selected='true'] > a {
     outline: 2px solid var(--blk-brand);
     outline-offset: 2px;
 }
