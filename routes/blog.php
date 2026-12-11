@@ -20,7 +20,8 @@ Route::get('/', LandingController::class)->name('home');
 foreach (array_keys(PageController::PAGES) as $page) {
     Route::get($page, PageController::class)->defaults('page', $page)->name($page);
 }
-Route::get('nany-social', NanySocialController::class)->name('nany-social');
+Route::get('nany-social', [NanySocialController::class, 'index'])->name('nany-social');
+Route::get('nany-social/pricing', [NanySocialController::class, 'pricing'])->name('nany-social.pricing');
 Route::get('robots.txt', RobotsController::class)->name('robots');
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('llms.txt', LlmsTxtController::class)->name('llms');

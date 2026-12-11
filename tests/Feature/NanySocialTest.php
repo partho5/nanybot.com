@@ -58,4 +58,17 @@ class NanySocialTest extends TestCase
     {
         $this->get('/nany-social')->assertSee('mobile app')->assertDontSee('Android');
     }
+
+    public function test_prices_have_their_own_page_that_search_engines_and_ai_tools_find(): void
+    {
+        $response = $this->get('/nany-social/pricing')->assertOk()
+            ->assertSee('<link rel="canonical" href="'.url('nany-social/pricing').'">', false)
+            ->assertSee('application/ld+json', false);
+        foreach ([...config('nany_social.video_plans'), ...config('nany_social.posting_plans'), config('nany_social.teams')] as $plan) {
+            $response->assertSee($plan['price']);
+        }
+        $this->get('/nany-social')->assertSee('href="'.route('nany-social.pricing').'"', false);
+        $this->get('/sitemap.xml')->assertSee(url('nany-social/pricing'), false);
+        $this->get('/llms.txt')->assertSee(url('nany-social/pricing'), false);
+    }
 }

@@ -8,7 +8,7 @@ use Illuminate\Contracts\View\View;
 /** Nany Social's landing page with its plans and prices (config/nany_social.php): static Blade, page-cached. */
 class NanySocialController extends Controller
 {
-    public function __invoke(): View
+    public function index(): View
     {
         $seo = Seo::make(
             'Nany Social: record on your phone, we edit it and post it',
@@ -17,5 +17,17 @@ class NanySocialController extends Controller
         );
 
         return view('nany-social', ['seo' => $seo, 'social' => config('nany_social')]);
+    }
+
+    /** The plans and prices at their own address, for search engines and AI tools. */
+    public function pricing(): View
+    {
+        $seo = Seo::make(
+            'Nany Social prices: video editing and social media posting plans',
+            'Monthly plans from $10 to post your own content, and from $39 for AI-edited videos that are posted for you. Teams plan and agency service available.',
+            url('nany-social/pricing'),
+        );
+
+        return view('nany-social-pricing', ['seo' => $seo, 'social' => config('nany_social')]);
     }
 }

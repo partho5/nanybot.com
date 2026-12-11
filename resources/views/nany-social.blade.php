@@ -3,10 +3,7 @@
     $signUp = $app.'/auth';
     $phoneApp = $social['phone_app_url'];
     $outline = 'inline-flex min-h-13 items-center justify-center rounded-xl border-2 border-cyan px-8 text-lg font-semibold text-snow hover:bg-cyan hover:text-on-cyan';
-    $planHref = fn (string $key) => $app.'/billing?tier='.$key;
-    $teams = $social['teams'];
     $button = 'inline-flex min-h-13 items-center justify-center rounded-xl bg-cyan px-8 text-lg font-semibold text-on-cyan hover:bg-cyan-light';
-    $link = 'text-soft hover:text-cyan';
     $faq = [
         ['I am not good on camera.', 'Practise first. The mobile app shows your lines one step at a time, and you can record again for free.'],
         ['Do I need the mobile app?', 'For AI-edited videos, yes: you record and start the edit in Face Branding, our mobile app. To post your own content you only need the website.'],
@@ -18,48 +15,7 @@
         ['Can I leave?', 'Cancel any time. Your plan runs to the end of the paid month, and every video you have stays usable until its own date.'],
     ];
 @endphp
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ $seo->title }}</title>
-<meta name="description" content="{{ $seo->description }}">
-<meta name="robots" content="{{ $seo->robots }}">
-<link rel="canonical" href="{{ $seo->canonical }}">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1013">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nany Social">
-<meta property="og:title" content="{{ $seo->title }}">
-<meta property="og:description" content="{{ $seo->description }}">
-<meta property="og:url" content="{{ $seo->canonical }}">
-<meta property="og:image" content="{{ url(config('blog.logo')) }}">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-{{ \App\Support\InlineAssets::css('resources/css/nany-social.css') }}
-</head>
-<body class="bg-night font-sans text-[17px] leading-relaxed text-snow antialiased">
-<a href="#main" class="skip">Skip to content</a>
-
-<header class="sticky top-0 z-40 border-b border-edge bg-night/95 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 sm:py-4">
-        <a href="/nany-social/" class="flex items-center gap-2.5 font-display text-xl font-bold"><img src="/logo-64.png" alt="" width="32" height="32" class="block size-8 rounded-lg">Nany Social</a>
-        <nav aria-label="Main" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] sm:gap-x-6 sm:text-[17px]">
-            <a href="#prices" class="{{ $link }}">Prices</a>
-            <a href="#questions" class="{{ $link }} max-sm:hidden">Questions</a>
-            <a href="/docs/nany-social" class="{{ $link }} max-sm:hidden">Docs</a>
-            <a href="{{ $signUp }}" class="{{ $link }}">Sign in</a>
-            <a href="{{ $signUp }}" class="inline-flex min-h-11 items-center rounded-xl bg-cyan px-5 font-semibold text-on-cyan hover:bg-cyan-light">Start free</a>
-        </nav>
-    </div>
-</header>
-
-<main id="main">
+<x-nany-social.layout :seo="$seo" :social="$social">
     <section class="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-5 pt-16 pb-24 sm:pt-24">
         <div class="flex-[1_1_28rem] space-y-8">
             <h1 class="font-display text-[clamp(2.6rem,6vw,4.4rem)] font-bold leading-[1.04]">Record on your phone. <span class="text-cyan">We edit it and post it, to all the social media.</span></h1>
@@ -144,49 +100,7 @@
         </div>
     </section>
 
-    <section id="prices" class="scroll-mt-4 pb-24">
-        <div class="mx-auto max-w-[100rem] px-3 sm:px-4">
-            <h2 class="text-center font-display text-4xl font-bold">How often do you want to show up?</h2>
-            <div class="mt-8">
-                <input type="radio" name="plans" id="tab-edit" class="sr-only" checked>
-                <input type="radio" name="plans" id="tab-post" class="sr-only">
-                <div class="tabs mx-auto flex w-fit flex-wrap justify-center gap-1.5 rounded-2xl bg-panel p-1.5">
-                    <label for="tab-edit" data-testid="tab-edit" class="flex min-h-12 cursor-pointer items-center rounded-xl px-6">Edit my videos and post them</label>
-                    <label for="tab-post" data-testid="tab-post" class="flex min-h-12 cursor-pointer items-center rounded-xl px-6">I have my own content, just post it</label>
-                </div>
-                <p class="plans-edit-note mt-5 text-center text-soft">Needs <a href="{{ $phoneApp }}" class="text-cyan underline">our mobile app</a> for recording and editing.</p>
-                <p class="plans-post-note mt-5 text-center text-soft">Website only. No app needed.</p>
-                <div class="plans-edit mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                    @foreach ($social['video_plans'] as $plan)
-                        <x-nany-social.plan :plan="$plan" :href="$planHref($plan['key'])" />
-                    @endforeach
-                </div>
-                <div class="plans-post mx-auto mt-8 max-w-7xl gap-4 md:grid-cols-3">
-                    @foreach ($social['posting_plans'] as $plan)
-                        <x-nany-social.plan :plan="$plan" :href="$planHref($plan['key'])" />
-                    @endforeach
-                </div>
-            </div>
-            <p class="mt-6 text-center text-soft">Cancel any time. Just one video? {{ $social['single_video_price'] }}.</p>
-
-            <div class="mt-10 grid gap-4 lg:grid-cols-2">
-                <div data-testid="package-teams" class="flex flex-wrap items-center justify-between gap-6 rounded-2xl border-2 border-edge bg-panel p-8">
-                    <div>
-                        <h3 class="font-display text-2xl font-bold">{{ $teams['name'] }}</h3>
-                        <p class="mt-2 text-soft">{{ $teams['videos'] }} &middot; {{ $teams['price'] }} a month &middot; everything in the video plans</p>
-                    </div>
-                    <a href="{{ $planHref($teams['key']) }}" class="{{ $button }}">Start</a>
-                </div>
-                <div data-testid="package-agency" class="flex flex-wrap items-center justify-between gap-6 rounded-2xl border-2 border-edge bg-panel p-8">
-                    <div>
-                        <h3 class="font-display text-2xl font-bold">Agency</h3>
-                        <p class="mt-2 text-soft">Want your content made for you? Tell us what you need.</p>
-                    </div>
-                    <a href="{{ route('contact') }}" class="{{ $button }}">Contact us</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    <x-nany-social.prices :social="$social" />
 
     <section id="questions" class="mx-auto flex max-w-6xl flex-wrap gap-10 px-5 pb-24">
         <h2 class="flex-[1_1_16rem] font-display text-4xl font-bold leading-tight">Before you start</h2>
@@ -206,21 +120,4 @@
             <a href="{{ $signUp }}" class="{{ $button }}">Get 3 edited videos free</a>
         </div>
     </section>
-</main>
-
-<footer class="border-t border-edge">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-soft">
-        <p>&copy; {{ date('Y') }} Protim Soft. Nany Social is a <a href="{{ route('home') }}" class="underline hover:text-cyan">Nanybot</a> service.</p>
-        <nav aria-label="Legal and help" class="flex flex-wrap gap-x-5 gap-y-2">
-            <a href="/docs/nany-social" class="{{ $link }}">Docs</a>
-            <a href="{{ $phoneApp }}" class="{{ $link }}">Mobile app</a>
-            <a href="{{ $app }}/extension/social-connector" class="{{ $link }}">Browser extension</a>
-            <a href="{{ $app }}/terms" class="{{ $link }}">Terms</a>
-            <a href="{{ $app }}/privacy" class="{{ $link }}">Privacy</a>
-            <a href="{{ $app }}/data-deletion" class="{{ $link }}">Data deletion</a>
-            <a href="{{ route('contact') }}" class="{{ $link }}">Contact</a>
-        </nav>
-    </div>
-</footer>
-</body>
-</html>
+</x-nany-social.layout>

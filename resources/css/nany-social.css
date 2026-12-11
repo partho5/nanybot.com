@@ -1,9 +1,10 @@
 /*
- * Nany Social's landing page only (resources/views/nany-social.blade.php): a dark page with cyan as the brand
+ * Nany Social's landing and pricing pages (resources/views/nany-social*.blade.php): a dark page with cyan as the brand
  * colour. Inlined into <head> by App\Support\InlineAssets.
  */
 @import 'tailwindcss' source(none);
 @source '../views/nany-social.blade.php';
+@source '../views/nany-social-pricing.blade.php';
 @source '../views/components/nany-social';
 
 @theme {

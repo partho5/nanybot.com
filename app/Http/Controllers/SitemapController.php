@@ -20,6 +20,7 @@ class SitemapController extends Controller
         'refund' => '2026-10-14',
         'contact' => '2026-10-14',
         'nany-social/' => '2026-12-11',
+        'nany-social/pricing' => '2026-12-11',
         'ai-laptop-solver/' => '2026-10-02',
         'ai-laptop-solver/privacy/' => '2026-09-29',
         'ai-laptop-solver/terms/' => '2026-10-01',
