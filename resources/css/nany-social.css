@@ -27,9 +27,10 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust
 .skip:focus { left: 0; }
 
 /* The two plan tabs are two radio buttons: no script, and both lists stay in the page for search engines. */
-.plans-post { display: none; }
+.plans-post, .plans-post-note { display: none; }
 #tab-post:checked ~ .plans-post { display: grid; }
-#tab-post:checked ~ .plans-edit { display: none; }
+#tab-post:checked ~ .plans-post-note { display: block; }
+#tab-post:checked ~ .plans-edit, #tab-post:checked ~ .plans-edit-note { display: none; }
 #tab-edit:checked ~ .tabs label[for='tab-edit'],
 #tab-post:checked ~ .tabs label[for='tab-post'] { background: var(--color-cyan); color: var(--color-on-cyan); font-weight: 600; }
 #tab-edit:focus-visible ~ .tabs label[for='tab-edit'],

@@ -11,8 +11,8 @@ class NanySocialController extends Controller
     public function __invoke(): View
     {
         $seo = Seo::make(
-            'Nany Social: record once, get it edited, subtitled and posted',
-            'Talk to your phone for two minutes. Nany Social edits the video, writes the subtitles and the post text, and publishes it where your customers are. Start with 3 free edited videos.',
+            'Nany Social: record on your phone, we edit it and post it',
+            'Record in the Face Branding app on Android. Nany Social edits the video with subtitles, writes the post text and publishes it where your customers are. Or post your own content from the website.',
             url('nany-social').'/',
         );
 

@@ -11,15 +11,19 @@ $posting = [
     'Post text written for you',
     'A weekly plan of what to say',
     'Calendar and results in one place',
-    'Draw on slides, change your background',
-    'Recording, video editor, all sizes',
 ];
 $more = ['Miss a day? We post for you', 'AI assistant for your posts'];
-$all = [...$posting, ...$more, 'Your team and your other tools'];
-$video = ['All of AI editing', 'Subtitles in every edited video', 'Posting included', '150 posts per month (5 per day)', ...$all];
+$team = 'Your team and your other tools';
+// The video plans also list what the phone app does; the posting plans are used on the website alone.
+$video = [
+    'All of AI editing', 'Subtitles in every edited video', 'Posting included', '150 posts per month (5 per day)',
+    ...$posting, 'Draw on slides, change your background', 'Recording, video editor, all sizes', ...$more, $team,
+];
 
 return [
     'app_url' => $app,
+    // Face Branding, the phone app that records and edits (Android only).
+    'phone_app_url' => 'https://play.google.com/store/apps/details?id=com.jovoc.facecampresentationrecorder',
 
     // Plan keys are the dashboard's: a card's button opens its billing page on that plan.
     'video_plans' => [
@@ -33,7 +37,7 @@ return [
     'posting_plans' => [
         ['key' => 'PLAN_1', 'name' => 'Once a day', 'big' => '30', 'unit' => 'posts per month', 'sub' => '(1 per day)', 'price' => '$10', 'lines' => ['5 platforms', ...$posting]],
         ['key' => 'PLAN_2', 'name' => 'Twice a day', 'big' => '60', 'unit' => 'posts per month', 'sub' => '(2 per day)', 'price' => '$20', 'lines' => ['10 platforms', ...$posting, ...$more]],
-        ['key' => 'PLAN_3', 'name' => '5 times a day', 'big' => '150', 'unit' => 'posts per month', 'sub' => '(5 per day)', 'price' => '$30', 'lines' => ['All platforms', ...$all]],
+        ['key' => 'PLAN_3', 'name' => '5 times a day', 'big' => '150', 'unit' => 'posts per month', 'sub' => '(5 per day)', 'price' => '$30', 'lines' => ['All platforms', ...$posting, ...$more, $team]],
     ],
 
     'teams' => ['key' => 'PLAN_8', 'name' => 'Teams', 'videos' => '100 videos a month', 'price' => '$500'],

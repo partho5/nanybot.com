@@ -1,13 +1,16 @@
 @php
     $app = $social['app_url'];
     $signUp = $app.'/auth';
+    $phoneApp = $social['phone_app_url'];
+    $outline = 'inline-flex min-h-13 items-center justify-center rounded-xl border-2 border-cyan px-8 text-lg font-semibold text-snow hover:bg-cyan hover:text-on-cyan';
     $planHref = fn (string $key) => $app.'/billing?tier='.$key;
     $teams = $social['teams'];
     $button = 'inline-flex min-h-13 items-center justify-center rounded-xl bg-cyan px-8 text-lg font-semibold text-on-cyan hover:bg-cyan-light';
     $link = 'text-soft hover:text-cyan';
     $faq = [
         ['I am not good on camera.', 'Practise first. The phone app shows your lines one step at a time, and you can record again for free.'],
-        ['Do I need a separate posting plan?', 'No. Video plans include posting.'],
+        ['Do I need the phone app?', 'For AI-edited videos, yes: you record and start the edit in Face Branding, our Android app. To post your own content you only need the website.'],
+        ['Do I need two accounts or two plans?', 'No. The app and the website share one account and one subscription, and video plans include posting.'],
         ['What is one video?', 'Up to 3 minutes of recording. A longer recording counts once for every started 3 minutes, and you see the count before the edit starts.'],
         ['What if I have a quiet month?', 'Videos you do not use carry over for one month.'],
         ['What happens if an edit fails?', 'An edit that fails, or that you cancel, gives its videos back.'],
@@ -59,8 +62,8 @@
 <main id="main">
     <section class="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-5 pt-16 pb-24 sm:pt-24">
         <div class="flex-[1_1_28rem] space-y-8">
-            <h1 class="font-display text-[clamp(2.6rem,6vw,4.4rem)] font-bold leading-[1.04]">You know what to say. <span class="text-cyan">We handle the rest.</span></h1>
-            <p class="max-w-xl text-xl text-soft">Talk to your phone for two minutes. Get back an edited, subtitled video, posted where your customers are.</p>
+            <h1 class="font-display text-[clamp(2.6rem,6vw,4.4rem)] font-bold leading-[1.04]">Record on your phone. <span class="text-cyan">We edit it and post it.</span></h1>
+            <p class="max-w-xl text-xl text-soft">You know what to say. Talk for two minutes and get back an edited, subtitled video, posted where your customers are.</p>
             <div class="flex flex-wrap items-center gap-4">
                 <a href="{{ $signUp }}" class="{{ $button }}">Get 3 edited videos free</a>
                 <span class="text-soft">Recording is free, always.</span>
@@ -86,11 +89,32 @@
         </div>
     </section>
 
+    <section id="parts" class="mx-auto max-w-6xl px-5 pb-24">
+        <h2 class="font-display text-4xl font-bold leading-tight">Two parts, one account.</h2>
+        <p class="mt-5 max-w-2xl text-lg text-soft">One sign-in and one subscription cover both.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+            <div data-testid="part-app" class="flex flex-col items-start rounded-2xl border border-edge bg-panel p-8">
+                <p class="text-sm font-semibold text-cyan">On your Android phone</p>
+                <h3 class="mt-3 font-display text-2xl font-bold">Make the video</h3>
+                <p class="mt-1 text-soft">Face Branding, the Nany Social phone app</p>
+                <p class="mt-4 mb-7 text-soft">Record with your slides and your face, then AI edit it: subtitles, text, transitions and sound.</p>
+                <a href="{{ $phoneApp }}" class="{{ $button }} mt-auto">Install the app</a>
+            </div>
+            <div data-testid="part-web" class="flex flex-col items-start rounded-2xl border border-edge bg-panel p-8">
+                <p class="text-sm font-semibold text-cyan">In any browser</p>
+                <h3 class="mt-3 font-display text-2xl font-bold">Publish it</h3>
+                <p class="mt-1 text-soft">Nany Social on the web</p>
+                <p class="mt-4 mb-7 text-soft">Plan the week, schedule, post to your accounts and see the results. Your own pictures and videos work too.</p>
+                <a href="{{ $signUp }}" class="{{ $outline }} mt-auto">Sign in on the web</a>
+            </div>
+        </div>
+    </section>
+
     <section class="mx-auto max-w-6xl px-5 pb-24">
         <h2 class="max-w-3xl font-display text-4xl font-bold leading-tight">Posting is easy to plan and hard to keep doing.</h2>
         <p class="mt-5 max-w-2xl text-lg text-soft">You record something good. Then comes trimming, subtitles, three sizes, five apps. The video stays on your phone, and another week goes by quiet.</p>
         <ol class="mt-10 grid gap-5 md:grid-cols-3">
-            @foreach ([['Talk', 'Record in the Face Branding phone app with your slides, a drawing board and your face. A plan tells you what to say this week.'], ['Tap Go', 'Subtitles, text, transitions and sound that follow what you mean, not just the words.'], ['Done', 'Post now or schedule it. Your calendar shows what goes out, and your results come back to one place.']] as [$title, $text])
+            @foreach ([['Talk', 'Record in the phone app with your slides, a drawing board and your face. A plan tells you what to say this week.'], ['Tap Go', 'Subtitles, text, transitions and sound that follow what you mean, not just the words.'], ['Done', 'Post now or schedule it. Your calendar shows what goes out, and your results come back to one place.']] as [$title, $text])
                 <li class="rounded-2xl border border-edge bg-panel p-8">
                     <p class="font-display text-sm font-bold text-cyan">0{{ $loop->iteration }}</p>
                     <h3 class="mt-3 font-display text-2xl font-bold">{{ $title }}</h3>
@@ -127,9 +151,11 @@
                 <input type="radio" name="plans" id="tab-edit" class="sr-only" checked>
                 <input type="radio" name="plans" id="tab-post" class="sr-only">
                 <div class="tabs mx-auto flex w-fit flex-wrap justify-center gap-1.5 rounded-2xl bg-panel p-1.5">
-                    <label for="tab-edit" data-testid="tab-edit" class="flex min-h-12 cursor-pointer items-center rounded-xl px-6">Edit and post for me</label>
-                    <label for="tab-post" data-testid="tab-post" class="flex min-h-12 cursor-pointer items-center rounded-xl px-6">I only need posting</label>
+                    <label for="tab-edit" data-testid="tab-edit" class="flex min-h-12 cursor-pointer items-center rounded-xl px-6">Edit my videos and post them</label>
+                    <label for="tab-post" data-testid="tab-post" class="flex min-h-12 cursor-pointer items-center rounded-xl px-6">I have my own content, just post it</label>
                 </div>
+                <p class="plans-edit-note mt-5 text-center text-soft">Needs <a href="{{ $phoneApp }}" class="text-cyan underline">our Android app</a> for recording and editing.</p>
+                <p class="plans-post-note mt-5 text-center text-soft">Website only. No app needed.</p>
                 <div class="plans-edit mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                     @foreach ($social['video_plans'] as $plan)
                         <x-nany-social.plan :plan="$plan" :href="$planHref($plan['key'])" />
@@ -187,6 +213,7 @@
         <p>&copy; {{ date('Y') }} Protim Soft. Nany Social is a <a href="{{ route('home') }}" class="underline hover:text-cyan">Nanybot</a> service.</p>
         <nav aria-label="Legal and help" class="flex flex-wrap gap-x-5 gap-y-2">
             <a href="/docs/nany-social" class="{{ $link }}">Docs</a>
+            <a href="{{ $phoneApp }}" class="{{ $link }}">Android app</a>
             <a href="{{ $app }}/extension/social-connector" class="{{ $link }}">Browser extension</a>
             <a href="{{ $app }}/terms" class="{{ $link }}">Terms</a>
             <a href="{{ $app }}/privacy" class="{{ $link }}">Privacy</a>

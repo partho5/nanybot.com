@@ -22,7 +22,10 @@ class NanySocialTest extends TestCase
 
         $response->assertSee('data-testid="package-teams"', false)
             ->assertSee('data-testid="package-agency"', false)
-            ->assertSee(route('contact'), false);
+            ->assertSee(route('contact'), false)
+            ->assertSee(config('nany_social.phone_app_url'), false)
+            ->assertSee('data-testid="part-app"', false)
+            ->assertSee('data-testid="part-web"', false);
     }
 
     public function test_the_home_page_links_to_the_landing_page(): void
