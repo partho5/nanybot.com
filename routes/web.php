@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\UploadSignatureController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\VisitorController;
 use App\Http\Controllers\Blog\BlogController;
 use App\Http\Controllers\Docs\DocsController;
 use Illuminate\Support\Facades\Route;
@@ -78,6 +79,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::resource('categories', CategoryController::class)->only(['index', 'store', 'update', 'destroy']);
             Route::resource('tags', TagController::class)->only(['index', 'store', 'update', 'destroy']);
             Route::resource('users', UserController::class)->only(['index', 'store', 'destroy']);
+            Route::get('visitors', [VisitorController::class, 'index'])->name('visitors.index');
             Route::resource('api-keys', ApiKeyController::class)->parameters(['api-keys' => 'apiKey'])->only(['index', 'store', 'destroy']);
         });
     });

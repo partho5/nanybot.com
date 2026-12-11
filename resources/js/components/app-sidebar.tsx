@@ -6,6 +6,7 @@ import {
     FolderTree,
     Images,
     KeyRound,
+    MousePointerClick,
     Tags,
     UserCircle,
     Users,
@@ -30,6 +31,7 @@ import { index as adminDocs } from '@/routes/admin/docs';
 import { index as files } from '@/routes/admin/files';
 import { index as tags } from '@/routes/admin/tags';
 import { edit as editUser, index as users } from '@/routes/admin/users';
+import { index as visitors } from '@/routes/admin/visitors';
 import { index as blog } from '@/routes/blog';
 import { index as docs } from '@/routes/docs';
 import type { NavItem } from '@/types';
@@ -65,6 +67,7 @@ export function AppSidebar() {
               { title: 'Tags', href: tags(), icon: Tags },
               { title: 'Authors', href: users(), icon: Users },
               myProfile,
+              { title: 'Visitors', href: visitors(), icon: MousePointerClick },
               { title: 'API Keys', href: apiKeys(), icon: KeyRound },
           ]
         : [
