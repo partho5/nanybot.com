@@ -25,6 +25,7 @@ class NanySocialDocsSeeder extends Seeder
             'description' => 'Get your videos edited, subtitled and posted to your social accounts.',
             'intro' => 'How to set up Nany Social, connect your accounts, publish, and how videos are counted.',
             'version' => '1.0',
+            'website_url' => '/nany-social/',
             'is_visible' => true,
             'position' => ((int) DocProduct::query()->max('position')) + 1,
         ]);

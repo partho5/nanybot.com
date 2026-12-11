@@ -82,6 +82,17 @@ class NanySocialTest extends TestCase
         $this->get('/docs/nany-social/how-videos-are-counted')->assertOk()->assertSee('Advanced uses 1 video');
     }
 
+    public function test_the_docs_migration_points_each_docs_product_to_its_own_page_and_keeps_an_edited_link(): void
+    {
+        $face = DocProduct::factory()->create(['slug' => 'face-branding', 'website_url' => null]);
+        $social = DocProduct::factory()->create(['slug' => 'nany-social', 'website_url' => 'https://example.com/own']);
+
+        (require database_path('migrations/2026_12_11_000003_point_docs_products_to_their_product_pages.php'))->up();
+
+        $this->assertSame('/face-branding/', $face->refresh()->website_url);
+        $this->assertSame('https://example.com/own', $social->refresh()->website_url);
+    }
+
     public function test_the_wording_migration_updates_a_page_that_was_already_seeded(): void
     {
         $this->seed(NanySocialDocsSeeder::class);

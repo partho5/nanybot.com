@@ -33,7 +33,44 @@ class CompanyPagesTest extends TestCase
             ->assertOk()
             ->assertSee(route('privacy'), false)
             ->assertSee(url('ai-laptop-solver/'), false)
-            ->assertSee(url('ai-laptop-solver/support/'), false);
+            ->assertSee(url('ai-laptop-solver/support/'), false)
+            ->assertSee(url('face-branding/'), false)
+            ->assertSee(url('face-branding/pricing'), false)
+            ->assertSee(url('nany-social/'), false)
+            ->assertSee(url('nany-social/pricing'), false);
+    }
+
+    public function test_llms_txt_has_one_line_per_app_and_per_pricing_page_about_its_own_service(): void
+    {
+        $text = $this->get('/llms.txt')->assertOk()->getContent();
+        $lines = collect(explode("\n", $text));
+
+        $face = $lines->first(fn ($line) => str_contains($line, url('face-branding').'/'));
+        $social = $lines->first(fn ($line) => str_contains($line, url('nany-social').'/'));
+
+        $this->assertStringContainsString('online presence framework', $face);
+        $this->assertStringNotContainsString('Nany Social', $face);
+        $this->assertStringNotContainsString('posting', $face);
+        $this->assertStringNotContainsString('Face Branding', $social);
+        $this->assertStringNotContainsString('30+', $social);
+        $this->assertStringContainsString(url('face-branding/pricing'), $text);
+        $this->assertStringContainsString(url('nany-social/pricing'), $text);
+    }
+
+    public function test_landing_has_one_separate_card_for_each_app(): void
+    {
+        $html = $this->get(route('home'))->assertOk()
+            ->assertSee('href="/face-branding/"', false)
+            ->assertSee('href="/nany-social/"', false)
+            ->getContent();
+
+        preg_match('~<a href="/face-branding/".*?</a>~s', $html, $face);
+        preg_match('~<a href="/nany-social/".*?</a>~s', $html, $social);
+
+        $this->assertStringNotContainsString('Nany Social', strip_tags($face[0]));
+        $this->assertStringNotContainsString('Face Branding', strip_tags($social[0]));
+        $this->assertStringNotContainsString('30+', strip_tags($social[0]));
+        $this->assertStringNotContainsString('Android', $html);
     }
 
     public function test_landing_links_to_company_pages(): void
