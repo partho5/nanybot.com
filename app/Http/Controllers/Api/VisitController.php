@@ -46,13 +46,28 @@ class VisitController extends Controller
             'visited_at' => now(),
             'visit_details' => $details + [
                 'ip' => $ip,
-                'country' => $ip ? $countries->country($ip) : null,
+                'country' => $this->cloudflareCountry($request) ?? ($ip ? $countries->country($ip) : null),
                 'user_agent' => $request->userAgent(),
                 'language' => $this->firstLanguage($request->header('Accept-Language')),
             ],
         ]);
 
         return response()->noContent();
+    }
+
+    /**
+     * The country Cloudflare found for the visitor. Believed only when the TCP peer is a trusted (Cloudflare) proxy,
+     * otherwise anyone could send the header. "XX" (unknown) and "T1" (Tor) are not countries.
+     */
+    private function cloudflareCountry(Request $request): ?string
+    {
+        $code = strtoupper(trim((string) $request->header('CF-IPCountry')));
+
+        if (! $request->isFromTrustedProxy() || ! preg_match('/^[A-Z]{2}$/', $code) || $code === 'XX') {
+            return null;
+        }
+
+        return $code;
     }
 
     /** "de-CH,de;q=0.9,en;q=0.8" -> "de-CH". */

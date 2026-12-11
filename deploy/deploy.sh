@@ -32,7 +32,8 @@ sudo -u $SITE php artisan view:cache
 sudo -u $SITE php artisan event:cache
 
 echo "==> country database for visits (a failed download keeps the old file and does not stop the deploy)"
-sudo -u $SITE php artisan geoip:update || echo "WARNING: geoip:update failed; visits keep the old country file"
+# 2>&1 -v: the error text of the command must be visible in the deploy output.
+sudo -u $SITE php artisan geoip:update -v 2>&1 || echo "WARNING: geoip:update failed (the error is printed above); visits keep the old country file"
 
 echo "==> clearing the static page cache"
 sudo -u $SITE php artisan blog:cache-clear

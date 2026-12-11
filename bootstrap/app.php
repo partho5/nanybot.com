@@ -25,6 +25,14 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // nanybot.com is served through Cloudflare: forwarded headers (visitor IP, https) are believed only when the
+        // TCP peer is a Cloudflare address, never from anyone else. The list is read from the file directly because
+        // the config repository is not loaded yet here (config/cloudflare.php).
+        $middleware->trustProxies(
+            at: (require __DIR__.'/../config/cloudflare.php')['proxies'],
+            headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO,
+        );
+
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
         // Public pages carry no cookies, so they can be cached as static files.

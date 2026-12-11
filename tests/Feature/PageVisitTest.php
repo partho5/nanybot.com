@@ -177,4 +177,12 @@ class PageVisitTest extends TestCase
 
         File::delete($path);
     }
+
+    public function test_the_country_update_says_which_folder_it_cannot_write(): void
+    {
+        config(['services.geoip.path' => '/proc/nanybot-geoip/dbip.mmdb']);
+        Http::preventStrayRequests();
+
+        $this->artisan('geoip:update')->expectsOutputToContain('/proc/nanybot-geoip')->assertFailed();
+    }
 }
