@@ -102,6 +102,7 @@
                 <p class="font-mono text-xs uppercase tracking-wider text-muted">Software</p>
                 <ul class="mt-3 space-y-2 text-sm">
                     <li><a class="{{ $navLink }}" href="/ai-laptop-solver/">AI Laptop Solver</a></li>
+                    <li><a class="{{ $navLink }}" href="/face-branding/">Face Branding</a></li>
                     <li><a class="{{ $navLink }}" href="/nany-social/">Nany Social</a></li>
                     <li><a class="{{ $navLink }}" href="{{ route('blog.index') }}">Blog</a></li>
                     <li><a class="{{ $navLink }}" href="{{ route('blog.feed') }}">RSS feed</a></li>
