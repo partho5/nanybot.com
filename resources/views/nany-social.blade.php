@@ -1,7 +1,7 @@
 @php
     $app = $social['app_url'];
     $signUp = $app.'/auth';
-    $phoneApp = $social['phone_app_url'];
+    $phoneApp = $face['play_url'];
     $outline = 'inline-flex min-h-13 items-center justify-center rounded-xl border-2 border-cyan px-8 text-lg font-semibold text-snow hover:bg-cyan hover:text-on-cyan';
     $button = 'inline-flex min-h-13 items-center justify-center rounded-xl bg-cyan px-8 text-lg font-semibold text-on-cyan hover:bg-cyan-light';
     $faq = [
@@ -15,7 +15,7 @@
         ['Can I leave?', 'Cancel any time. Your plan runs to the end of the paid month, and every video you have stays usable until its own date.'],
     ];
 @endphp
-<x-nany-social.layout :seo="$seo" :social="$social">
+<x-app-site.layout :seo="$seo" :page="$social['page']">
     <section class="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-5 pt-16 pb-24 sm:pt-24">
         <div class="flex-[1_1_28rem] space-y-8">
             <p class="font-semibold text-cyan">Nany Social mobile app: Face Branding</p>
@@ -114,7 +114,7 @@
         </div>
     </section>
 
-    <x-nany-social.prices :social="$social" />
+    <x-app-site.prices :face="$face" :social="$social" />
 
     <section id="questions" class="mx-auto flex max-w-6xl flex-wrap gap-10 px-5 pb-24">
         <h2 class="flex-[1_1_16rem] font-display text-4xl font-bold leading-tight">Before you start</h2>
@@ -134,4 +134,4 @@
             <a href="{{ $signUp }}" class="{{ $button }}">Get 3 edited videos free</a>
         </div>
     </section>
-</x-nany-social.layout>
+</x-app-site.layout>

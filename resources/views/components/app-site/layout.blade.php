@@ -1,8 +1,8 @@
-@props(['seo', 'social'])
+{{-- One layout for both apps. $page is the app's `page` block (config/face_branding.php or config/nany_social.php). --}}
+@props(['seo', 'page'])
 @php
-    $app = $social['app_url'];
-    $signUp = $app.'/auth';
-    $phoneApp = $social['phone_app_url'];
+    $dashboard = config('nany_social.app_url');
+    $phoneApp = config('face_branding.play_url');
     $link = 'text-soft hover:text-cyan';
 @endphp
 <!doctype html>
@@ -17,7 +17,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b1013">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Nany Social">
+<meta property="og:site_name" content="{{ $page['name'] }}">
 <meta property="og:title" content="{{ $seo->title }}">
 <meta property="og:description" content="{{ $seo->description }}">
 <meta property="og:url" content="{{ $seo->canonical }}">
@@ -35,13 +35,15 @@
 
 <header class="sticky top-0 z-40 border-b border-edge bg-night/95 backdrop-blur">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 sm:py-4">
-        <a href="/nany-social/" class="flex items-center gap-2.5 font-display text-xl font-bold"><img src="/logo-64.png" alt="" width="32" height="32" class="block size-8 rounded-lg">Nany Social</a>
+        <a href="{{ $page['path'] }}" class="flex items-center gap-2.5 font-display text-xl font-bold"><img src="/logo-64.png" alt="" width="32" height="32" class="block size-8 rounded-lg">@if ($page['tagline'])<span class="flex flex-col leading-tight">{{ $page['name'] }}<span class="font-sans text-xs font-medium text-soft">{{ $page['tagline'] }}</span></span>@else{{ $page['name'] }}@endif</a>
         <nav aria-label="Main" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] sm:gap-x-6 sm:text-[17px]">
-            <a href="{{ route('nany-social.pricing') }}" data-testid="nav-prices" class="{{ $link }}">Prices</a>
-            <a href="/nany-social/#questions" class="{{ $link }} max-sm:hidden">Questions</a>
-            <a href="/docs/nany-social" class="{{ $link }} max-sm:hidden">Docs</a>
-            <a href="{{ $signUp }}" class="{{ $link }}">Sign in</a>
-            <a href="{{ $signUp }}" class="inline-flex min-h-11 items-center rounded-xl bg-cyan px-5 font-semibold text-on-cyan hover:bg-cyan-light">Start free</a>
+            <a href="{{ route($page['pricing_route']) }}" data-testid="nav-prices" class="{{ $link }}">Prices</a>
+            <a href="{{ $page['path'] }}#questions" class="{{ $link }} max-sm:hidden">Questions</a>
+            <a href="{{ $page['docs'] }}" class="{{ $link }} max-sm:hidden">Docs</a>
+            @if ($page['sign_in'])
+                <a href="{{ $page['sign_in'] }}" class="{{ $link }}">Sign in</a>
+            @endif
+            <a href="{{ $page['button']['href'] }}" class="inline-flex min-h-11 items-center rounded-xl bg-cyan px-5 font-semibold text-on-cyan hover:bg-cyan-light">{{ $page['button']['label'] }}</a>
         </nav>
     </div>
 </header>
@@ -52,14 +54,14 @@
 
 <footer class="border-t border-edge">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-soft">
-        <p>&copy; {{ date('Y') }} Protim Soft. Nany Social is a <a href="{{ route('home') }}" class="underline hover:text-cyan">Nanybot</a> service.</p>
+        <p>&copy; {{ date('Y') }} Protim Soft. {{ $page['name'] }} is a <a href="{{ route('home') }}" class="underline hover:text-cyan">Nanybot</a> service.</p>
         <nav aria-label="Legal and help" class="flex flex-wrap gap-x-5 gap-y-2">
-            <a href="/docs/nany-social" class="{{ $link }}">Docs</a>
+            <a href="{{ $page['docs'] }}" class="{{ $link }}">Docs</a>
             <a href="{{ $phoneApp }}" class="{{ $link }}">Mobile app</a>
-            <a href="{{ $app }}/extension/social-connector" class="{{ $link }}">Browser extension</a>
-            <a href="{{ $app }}/terms" class="{{ $link }}">Terms</a>
-            <a href="{{ $app }}/privacy" class="{{ $link }}">Privacy</a>
-            <a href="{{ $app }}/data-deletion" class="{{ $link }}">Data deletion</a>
+            <a href="{{ $dashboard }}/extension/social-connector" class="{{ $link }}">Browser extension</a>
+            <a href="{{ $dashboard }}/terms" class="{{ $link }}">Terms</a>
+            <a href="{{ $dashboard }}/privacy" class="{{ $link }}">Privacy</a>
+            <a href="{{ $dashboard }}/data-deletion" class="{{ $link }}">Data deletion</a>
             <a href="{{ route('contact') }}" class="{{ $link }}">Contact</a>
         </nav>
     </div>

@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Support\Seo;
 use Illuminate\Contracts\View\View;
 
-/** Nany Social's landing page with its plans and prices (config/nany_social.php): static Blade, page-cached. */
+/** Nany Social's landing page with its plans and prices (config/nany_social.php, config/face_branding.php): static Blade, page-cached. */
 class NanySocialController extends Controller
 {
     public function index(): View
@@ -16,7 +16,7 @@ class NanySocialController extends Controller
             url('nany-social').'/',
         );
 
-        return view('nany-social', ['seo' => $seo, 'social' => config('nany_social')]);
+        return view('nany-social', ['seo' => $seo, 'social' => config('nany_social'), 'face' => config('face_branding')]);
     }
 
     /** The plans and prices at their own address, for search engines and AI tools. */
@@ -28,6 +28,6 @@ class NanySocialController extends Controller
             url('nany-social/pricing'),
         );
 
-        return view('nany-social-pricing', ['seo' => $seo, 'social' => config('nany_social')]);
+        return view('nany-social-pricing', ['seo' => $seo, 'social' => config('nany_social'), 'face' => config('face_branding')]);
     }
 }

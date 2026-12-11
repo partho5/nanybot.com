@@ -1,5 +1,5 @@
 @php
-    $offers = collect([...$social['video_plans'], ...$social['posting_plans'], $social['teams']])->map(fn (array $plan) => [
+    $offers = collect([...$face['video_plans'], ...$social['posting_plans'], $face['teams']])->map(fn (array $plan) => [
         '@type' => 'Offer',
         'name' => $plan['name'] ?? $plan['big'].' '.$plan['unit'],
         'price' => ltrim($plan['price'], '$'),
@@ -15,12 +15,12 @@
         'offers' => $offers,
     ];
 @endphp
-<x-nany-social.layout :seo="$seo" :social="$social">
+<x-app-site.layout :seo="$seo" :page="$social['page']">
     <div class="pt-14">
-        <x-nany-social.prices :social="$social" heading="h1" title="Nany Social prices" />
+        <x-app-site.prices :face="$face" :social="$social" heading="h1" title="Nany Social prices" />
     </div>
     <section class="mx-auto max-w-3xl px-5 pb-24 text-soft">
         <p>All prices are in US dollars, per month. Video plans use the Nany Social mobile app (Face Branding). Posting plans use the website. Start free with 3 edited videos in the mobile app. <a href="/docs/nany-social/how-videos-are-counted" class="text-cyan underline">How videos are counted</a>.</p>
     </section>
     <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
-</x-nany-social.layout>
+</x-app-site.layout>

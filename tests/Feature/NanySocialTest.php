@@ -15,7 +15,7 @@ class NanySocialTest extends TestCase
     {
         $response = $this->get('/nany-social')->assertOk();
 
-        foreach ([...config('nany_social.video_plans'), ...config('nany_social.posting_plans')] as $plan) {
+        foreach ([...config('face_branding.video_plans'), ...config('nany_social.posting_plans')] as $plan) {
             $response->assertSee('data-testid="plan-'.$plan['key'].'"', false)
                 ->assertSee('/billing?tier='.$plan['key'], false);
         }
@@ -23,7 +23,7 @@ class NanySocialTest extends TestCase
         $response->assertSee('data-testid="package-teams"', false)
             ->assertSee('data-testid="package-agency"', false)
             ->assertSee(route('contact'), false)
-            ->assertSee(config('nany_social.phone_app_url'), false)
+            ->assertSee(config('face_branding.play_url'), false)
             ->assertSee('data-testid="part-app"', false)
             ->assertSee('data-testid="part-web"', false);
     }
@@ -83,7 +83,7 @@ class NanySocialTest extends TestCase
         $response = $this->get('/nany-social/pricing')->assertOk()
             ->assertSee('<link rel="canonical" href="'.url('nany-social/pricing').'">', false)
             ->assertSee('application/ld+json', false);
-        foreach ([...config('nany_social.video_plans'), ...config('nany_social.posting_plans'), config('nany_social.teams')] as $plan) {
+        foreach ([...config('face_branding.video_plans'), ...config('nany_social.posting_plans'), config('face_branding.teams')] as $plan) {
             $response->assertSee($plan['price']);
         }
         $this->get('/nany-social')->assertSee('href="'.route('nany-social.pricing').'"', false);

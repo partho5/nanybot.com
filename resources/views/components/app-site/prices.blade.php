@@ -1,9 +1,9 @@
-@props(['social', 'heading' => 'h2', 'title' => 'How often do you want to show up?'])
+@props(['face', 'social', 'heading' => 'h2', 'title' => 'How often do you want to show up?'])
 @php
     $app = $social['app_url'];
-    $phoneApp = $social['phone_app_url'];
+    $phoneApp = $face['play_url'];
     $planHref = fn (string $key) => $app.'/billing?tier='.$key;
-    $teams = $social['teams'];
+    $teams = $face['teams'];
     $button = 'inline-flex min-h-13 items-center justify-center rounded-xl bg-cyan px-8 text-lg font-semibold text-on-cyan hover:bg-cyan-light';
 @endphp
     <section id="prices" class="scroll-mt-4 pb-24">
@@ -19,17 +19,17 @@
                 <p class="plans-edit-note mt-5 text-center text-soft">You record and edit in <a href="{{ $phoneApp }}" class="text-cyan underline">Face Branding</a>, the Nany Social mobile app. Posting is included.</p>
                 <p class="plans-post-note mt-5 text-center text-soft">You use the Nany Social website. No app needed.</p>
                 <div class="plans-edit mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                    @foreach ($social['video_plans'] as $plan)
-                        <x-nany-social.plan :plan="$plan" :href="$planHref($plan['key'])" />
+                    @foreach ($face['video_plans'] as $plan)
+                        <x-app-site.plan :plan="$plan" :href="$planHref($plan['key'])" />
                     @endforeach
                 </div>
                 <div class="plans-post mx-auto mt-8 max-w-7xl gap-4 md:grid-cols-3">
                     @foreach ($social['posting_plans'] as $plan)
-                        <x-nany-social.plan :plan="$plan" :href="$planHref($plan['key'])" />
+                        <x-app-site.plan :plan="$plan" :href="$planHref($plan['key'])" />
                     @endforeach
                 </div>
             </div>
-            <p class="mt-6 text-center text-soft">Cancel any time. Just one video? {{ $social['single_video_price'] }}.</p>
+            <p class="mt-6 text-center text-soft">Cancel any time. Just one video? {{ $face['single_video_price'] }}.</p>
 
             <div class="mt-10 grid gap-4 lg:grid-cols-2">
                 <div data-testid="package-teams" class="flex flex-wrap items-center justify-between gap-6 rounded-2xl border-2 border-edge bg-panel p-8">
