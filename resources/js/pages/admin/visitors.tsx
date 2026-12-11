@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import { MousePointerClick } from 'lucide-react';
 import EmptyState from '@/components/admin/empty-state';
 import PaginationNav from '@/components/admin/pagination-nav';
+import TrackedLinkMaker from '@/components/admin/tracked-link-maker';
 import Heading from '@/components/heading';
 import AppLayout from '@/layouts/app-layout';
 import { index } from '@/routes/admin/visitors';
@@ -76,6 +77,8 @@ export default function Visitors({ visits }: Props) {
                     title="Visitors"
                     description="Every public page visit, newest first, with where the visitor came from. Sources are shown exactly as received."
                 />
+
+                <TrackedLinkMaker />
 
                 {days.length === 0 ? (
                     <EmptyState
