@@ -19,6 +19,14 @@ class CompanyPagesTest extends TestCase
         }
     }
 
+    public function test_privacy_page_has_the_visit_records_section(): void
+    {
+        $this->get(route('privacy'))
+            ->assertOk()
+            ->assertSee('id="visit-records"', false)
+            ->assertSee('href="#visit-records"', false);
+    }
+
     public function test_sitemap_lists_company_pages_and_the_laptop_solver_site(): void
     {
         $this->get(route('sitemap'))
