@@ -1,7 +1,7 @@
 @php
     $app = $social['app_url'];
     $signUp = $app.'/auth';
-    $planHref = fn (?string $key) => $key ? $app.'/billing?tier='.$key : $signUp;
+    $planHref = fn (string $key) => $app.'/billing?tier='.$key;
     $teams = $social['teams'];
     $button = 'inline-flex min-h-13 items-center justify-center rounded-xl bg-cyan px-8 text-lg font-semibold text-on-cyan hover:bg-cyan-light';
     $link = 'text-soft hover:text-cyan';
@@ -135,7 +135,7 @@
                         <x-nany-social.plan :plan="$plan" :href="$planHref($plan['key'])" />
                     @endforeach
                 </div>
-                <div class="plans-post mt-8 gap-4 md:grid-cols-2 xl:grid-cols-4">
+                <div class="plans-post mx-auto mt-8 max-w-7xl gap-4 md:grid-cols-3">
                     @foreach ($social['posting_plans'] as $plan)
                         <x-nany-social.plan :plan="$plan" :href="$planHref($plan['key'])" />
                     @endforeach

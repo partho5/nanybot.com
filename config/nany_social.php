@@ -29,13 +29,8 @@ return [
         ['key' => 'PLAN_7', 'name' => 'Every day', 'big' => '30', 'unit' => 'videos a month', 'price' => '$210', 'lines' => $video],
     ],
 
-    // The big number is what grows with the price (posts), so Free never looks larger than a paid plan.
+    // Plans that post. Free is not listed: it does not post (its 3 edited videos are offered by the page's buttons).
     'posting_plans' => [
-        ['key' => null, 'name' => 'Free', 'big' => '3', 'unit' => 'edited videos, once', 'price' => '$0', 'lines' => [
-            'Unlimited recording',
-            'Video editor, all sizes',
-            'Draw on slides, change your background (3 recordings each)',
-        ]],
         ['key' => 'PLAN_1', 'name' => 'Once a day', 'big' => '30', 'unit' => 'posts per month', 'sub' => '(1 per day)', 'price' => '$10', 'lines' => ['5 platforms', ...$posting]],
         ['key' => 'PLAN_2', 'name' => 'Twice a day', 'big' => '60', 'unit' => 'posts per month', 'sub' => '(2 per day)', 'price' => '$20', 'lines' => ['10 platforms', ...$posting, ...$more]],
         ['key' => 'PLAN_3', 'name' => '5 times a day', 'big' => '150', 'unit' => 'posts per month', 'sub' => '(5 per day)', 'price' => '$30', 'lines' => ['All platforms', ...$all]],

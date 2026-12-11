@@ -16,10 +16,8 @@ class NanySocialTest extends TestCase
         $response = $this->get('/nany-social')->assertOk();
 
         foreach ([...config('nany_social.video_plans'), ...config('nany_social.posting_plans')] as $plan) {
-            $response->assertSee('data-testid="plan-'.($plan['key'] ?? 'free').'"', false);
-            if ($plan['key']) {
-                $response->assertSee('/billing?tier='.$plan['key'], false);
-            }
+            $response->assertSee('data-testid="plan-'.$plan['key'].'"', false)
+                ->assertSee('/billing?tier='.$plan['key'], false);
         }
 
         $response->assertSee('data-testid="package-teams"', false)

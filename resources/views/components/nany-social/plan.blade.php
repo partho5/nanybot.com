@@ -1,6 +1,6 @@
 @props(['plan', 'href'])
 @php($best = $plan['recommended'] ?? false)
-<article data-testid="plan-{{ $plan['key'] ?? 'free' }}" class="flex flex-col rounded-2xl border-2 bg-panel p-7 xl:p-8 {{ $best ? 'border-cyan shadow-[0_0_40px_-12px] shadow-cyan/50' : 'border-edge' }}">
+<article data-testid="plan-{{ $plan['key'] }}" class="flex flex-col rounded-2xl border-2 bg-panel p-7 xl:p-8 {{ $best ? 'border-cyan shadow-[0_0_40px_-12px] shadow-cyan/50' : 'border-edge' }}">
     <p class="min-h-6 text-center text-sm font-semibold text-cyan">{{ $best ? 'Recommended' : '' }}</p>
     <h3 class="mt-2 rounded-full bg-snow px-4 py-3.5 text-center font-display text-xl font-bold text-night">{{ $plan['name'] }}</h3>
     <div class="pt-6 text-center">
@@ -17,5 +17,5 @@
             </li>
         @endforeach
     </ul>
-    <a href="{{ $href }}" class="mt-auto flex min-h-13 items-center justify-center rounded-xl border border-cyan bg-cyan text-lg font-semibold text-on-cyan hover:bg-cyan-light">{{ $plan['key'] ? 'Start' : 'Start free' }}</a>
+    <a href="{{ $href }}" class="mt-auto flex min-h-13 items-center justify-center rounded-xl border border-cyan bg-cyan text-lg font-semibold text-on-cyan hover:bg-cyan-light">Start</a>
 </article>
