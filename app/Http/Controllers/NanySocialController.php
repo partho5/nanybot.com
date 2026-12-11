@@ -12,7 +12,7 @@ class NanySocialController extends Controller
     {
         $seo = Seo::make(
             'Nany Social: record on your phone, we edit it and post it',
-            'Record in the Face Branding app on Android. Nany Social edits the video with subtitles, writes the post text and publishes it where your customers are. Or post your own content from the website.',
+            'Record in Face Branding, our mobile app. Nany Social edits the video with subtitles, writes the post text and publishes it where your customers are. Or post your own content from the website.',
             url('nany-social').'/',
         );
 

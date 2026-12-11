@@ -41,4 +41,21 @@ class NanySocialTest extends TestCase
         $this->assertSame(4, DocProduct::where('slug', 'nany-social')->firstOrFail()->pages()->count());
         $this->get('/docs/nany-social/how-videos-are-counted')->assertOk()->assertSee('Advanced uses 1 video');
     }
+
+    public function test_the_wording_migration_updates_a_page_that_was_already_seeded(): void
+    {
+        $this->seed(NanySocialDocsSeeder::class);
+        $page = DocProduct::where('slug', 'nany-social')->firstOrFail()->pages()->where('slug', 'sign-up')->firstOrFail();
+        $page->update(['body' => str_replace('mobile app', 'phone app for Android', $page->body)]);
+
+        (require database_path('migrations/2026_12_11_000000_reword_nany_social_docs_mobile_app.php'))->up();
+
+        $this->assertStringNotContainsString('Android', $page->refresh()->body);
+        $this->assertSame('published', $page->status->value);
+    }
+
+    public function test_the_page_says_mobile_app_and_never_android_app(): void
+    {
+        $this->get('/nany-social')->assertSee('mobile app')->assertDontSee('Android');
+    }
 }

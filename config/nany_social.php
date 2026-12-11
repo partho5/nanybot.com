@@ -14,7 +14,7 @@ $posting = [
 ];
 $more = ['Miss a day? We post for you', 'AI assistant for your posts'];
 $team = 'Your team and your other tools';
-// The video plans also list what the phone app does; the posting plans are used on the website alone.
+// The video plans also list what the mobile app does; the posting plans are used on the website alone.
 $video = [
     'All of AI editing', 'Subtitles in every edited video', 'Posting included', '150 posts per month (5 per day)',
     ...$posting, 'Draw on slides, change your background', 'Recording, video editor, all sizes', ...$more, $team,
@@ -22,7 +22,7 @@ $video = [
 
 return [
     'app_url' => $app,
-    // Face Branding, the phone app that records and edits (Android only).
+    // Face Branding, the mobile app that records and edits.
     'phone_app_url' => 'https://play.google.com/store/apps/details?id=com.jovoc.facecampresentationrecorder',
 
     // Plan keys are the dashboard's: a card's button opens its billing page on that plan.

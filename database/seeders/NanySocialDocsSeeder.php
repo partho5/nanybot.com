@@ -71,7 +71,7 @@ class NanySocialDocsSeeder extends Seeder
                     <ol>
                     <li>Open <a href="https://social.nanybot.com/auth">the sign-in page</a> and create an account.</li>
                     <li>You start on the Free plan, with 3 AI-edited videos you can use once. They never expire.</li>
-                    <li>To record and AI edit videos, install <a href="https://play.google.com/store/apps/details?id=com.jovoc.facecampresentationrecorder">Face Branding</a>, the Nany Social phone app for Android, and sign in with the same account. See <a href="https://nanybot.com/docs/face-branding">its docs</a>.</li>
+                    <li>To record and AI edit videos, install <a href="https://play.google.com/store/apps/details?id=com.jovoc.facecampresentationrecorder">Face Branding</a>, the Nany Social mobile app, and sign in with the same account. See <a href="https://nanybot.com/docs/face-branding">its docs</a>.</li>
                     </ol>
                     HTML],
                 ['Connect your accounts', 'connect-accounts', <<<'HTML'
