@@ -3,7 +3,7 @@
 @php
     $planHref = fn (string $key) => $dashboard.'/billing?tier='.$key;
     $button = 'inline-flex min-h-13 items-center justify-center rounded-xl bg-cyan px-8 text-lg font-semibold text-on-cyan hover:bg-cyan-light';
-    $columns = count($plans) === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 xl:grid-cols-4';
+    $columns = count($plans) === 3 ? 'mx-auto max-w-7xl md:grid-cols-3' : 'md:grid-cols-2 xl:grid-cols-4';
 @endphp
     <section id="prices" class="scroll-mt-4 pb-24">
         <div class="mx-auto max-w-[100rem] px-3 sm:px-4">

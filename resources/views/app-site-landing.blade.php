@@ -1,4 +1,4 @@
-{{-- One landing page for both apps. $copy is the app's `copy` block, $page its `page` block (config/face_branding.php, config/nany_social.php); $prices is the plans' data (see AppSiteController). --}}
+{{-- One landing page for both apps. $copy is the app's `copy` block, $page its `page` block (config/face_branding.php, config/nany_social.php); $prices is the plans' data (see FaceBrandingController and NanySocialController). --}}
 @php
     $opening = $copy['opening'];
     $button = 'inline-flex min-h-13 items-center justify-center rounded-xl bg-cyan px-8 text-lg font-semibold text-on-cyan hover:bg-cyan-light';
@@ -61,10 +61,11 @@
     <section id="questions" class="mx-auto flex max-w-6xl flex-wrap gap-10 px-5 pb-24">
         <h2 class="flex-[1_1_16rem] font-display text-4xl font-bold leading-tight">{{ $copy['faq_title'] }}</h2>
         <div class="flex-[2_1_30rem] space-y-7">
-            @foreach ($copy['faq'] as [$question, $answer])
+            @foreach ($copy['faq'] as $item)
+                @php([$question, $answer, $link] = [...$item, null])
                 <div>
                     <h3 class="font-display text-xl font-bold">{{ $question }}</h3>
-                    <p class="mt-1.5 text-soft">{{ $answer }}</p>
+                    <p class="mt-1.5 text-soft">@isset($link){!! str_replace(e($link['text']), '<a href="'.e($link['href']).'" class="text-cyan underline">'.e($link['text']).'</a>', e($answer)) !!}@else{{ $answer }}@endisset</p>
                 </div>
             @endforeach
         </div>

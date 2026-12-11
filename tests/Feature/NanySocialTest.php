@@ -11,21 +11,61 @@ class NanySocialTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_the_landing_page_shows_every_plan_and_links_to_its_billing_page(): void
+    /** The page's text before the plans: the header and the first section, with tags removed. */
+    private function opening(string $html): string
     {
-        $response = $this->get('/nany-social')->assertOk();
+        preg_match('~<header.*?</header>.*?<section.*?</section>~s', $html, $match);
 
-        foreach ([...config('face_branding.video_plans'), ...config('nany_social.posting_plans')] as $plan) {
-            $response->assertSee('data-testid="plan-'.$plan['key'].'"', false)
-                ->assertSee('/billing?tier='.$plan['key'], false);
+        return strip_tags($match[0] ?? '');
+    }
+
+    public function test_both_pages_show_only_the_posting_plans_and_link_each_to_its_billing_page(): void
+    {
+        foreach (['/nany-social', '/nany-social/pricing'] as $path) {
+            $response = $this->get($path)->assertOk();
+
+            foreach (config('nany_social.posting_plans') as $plan) {
+                $response->assertSee('data-testid="plan-'.$plan['key'].'"', false)
+                    ->assertSee('/billing?tier='.$plan['key'], false)
+                    ->assertSee($plan['price']);
+            }
+            foreach (['PLAN_4', 'PLAN_5', 'PLAN_6', 'PLAN_7', 'PLAN_8'] as $key) {
+                $response->assertDontSee($key);
+            }
+            $response->assertDontSee('data-testid="tab-', false)
+                ->assertDontSee('data-testid="package-', false)
+                ->assertDontSee('Get 3 edited videos free')
+                ->assertDontSee('30+ platforms')
+                ->assertDontSee('Android')
+                ->assertSee('/api/visits', false);
         }
+    }
 
-        $response->assertSee('data-testid="package-teams"', false)
-            ->assertSee('data-testid="package-agency"', false)
-            ->assertSee(route('contact'), false)
-            ->assertSee(config('face_branding.play_url'), false)
-            ->assertSee('data-testid="part-app"', false)
-            ->assertSee('data-testid="part-web"', false);
+    public function test_the_landing_page_has_the_approved_opening_with_the_lowest_price_on_its_button(): void
+    {
+        $lowest = collect(config('nany_social.posting_plans'))->min(fn (array $plan) => (int) ltrim($plan['price'], '$'));
+
+        $landing = $this->get('/nany-social')->assertOk()
+            ->assertSee('For content you already have')
+            ->assertSee('Post to all your social media,')
+            ->assertSee('on schedule, from one place.')
+            ->assertSee('Staying visible means posting often. Nany Social tells you what to post each week, writes the post text with you, and schedules it to all your social media from one calendar.')
+            ->assertSee('Start posting: from $'.$lowest.' a month')
+            ->assertSee('See plans');
+        $this->assertSame(1, substr_count($landing->getContent(), '<h1'));
+        $this->get('/nany-social/')->assertOk();
+    }
+
+    public function test_the_other_service_is_named_only_in_the_videos_answer_and_links_to_its_page(): void
+    {
+        $html = $this->get('/nany-social')->getContent();
+        $plain = strip_tags($html);
+
+        $this->assertStringNotContainsString('Face Branding', $this->opening($html));
+        $this->assertStringNotContainsString('Face Branding', strip_tags($this->get('/nany-social/pricing')->getContent()));
+        $this->assertSame(1, substr_count($plain, 'Face Branding'));
+        $this->assertStringContainsString('Face Branding', substr($plain, (int) strpos($plain, 'Can you make videos for me?')));
+        $this->assertStringContainsString('<a href="/face-branding/" class="text-cyan underline">Face Branding</a>', $html);
     }
 
     public function test_the_home_page_links_to_the_landing_page(): void
@@ -71,20 +111,13 @@ class NanySocialTest extends TestCase
         $this->get('/nany-social')->assertSee('mobile app')->assertDontSee('Android');
     }
 
-    public function test_both_pages_name_the_mobile_app_that_video_plans_use(): void
-    {
-        foreach (['/nany-social', '/nany-social/pricing'] as $path) {
-            $this->get($path)->assertSee('Face Branding');
-        }
-    }
-
     public function test_prices_have_their_own_page_that_search_engines_and_ai_tools_find(): void
     {
         $response = $this->get('/nany-social/pricing')->assertOk()
             ->assertSee('<link rel="canonical" href="'.url('nany-social/pricing').'">', false)
             ->assertSee('application/ld+json', false);
-        foreach ([...config('face_branding.video_plans'), ...config('nany_social.posting_plans'), config('face_branding.teams')] as $plan) {
-            $response->assertSee($plan['price']);
+        foreach (config('nany_social.posting_plans') as $plan) {
+            $response->assertSee($plan['price'])->assertSee('/billing?tier='.$plan['key'], false);
         }
         $this->get('/nany-social')->assertSee('href="'.route('nany-social.pricing').'"', false);
         $this->get('/sitemap.xml')->assertSee(url('nany-social/pricing'), false);

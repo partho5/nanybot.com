@@ -30,6 +30,7 @@ return [
         'pricing_route' => 'face-branding.pricing',
         'docs' => '/docs/face-branding',
         'sign_in' => null,
+        'mobile_app_link' => true,
         'button' => ['label' => 'Install the app', 'href' => $play],
     ],
 

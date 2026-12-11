@@ -57,7 +57,9 @@
         <p>&copy; {{ date('Y') }} Protim Soft. {{ $page['name'] }} is a <a href="{{ route('home') }}" class="underline hover:text-cyan">Nanybot</a> service.</p>
         <nav aria-label="Legal and help" class="flex flex-wrap gap-x-5 gap-y-2">
             <a href="{{ $page['docs'] }}" class="{{ $link }}">Docs</a>
-            <a href="{{ $phoneApp }}" class="{{ $link }}">Mobile app</a>
+            @if ($page['mobile_app_link'])
+                <a href="{{ $phoneApp }}" class="{{ $link }}">Mobile app</a>
+            @endif
             <a href="{{ $dashboard }}/extension/social-connector" class="{{ $link }}">Browser extension</a>
             <a href="{{ $dashboard }}/terms" class="{{ $link }}">Terms</a>
             <a href="{{ $dashboard }}/privacy" class="{{ $link }}">Privacy</a>

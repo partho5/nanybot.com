@@ -1,10 +1,8 @@
 /*
- * The landing and pricing pages of Nany Social and Face Branding (resources/views/nany-social*.blade.php, components/app-site): a dark page with cyan as the brand
+ * The landing and pricing pages of Nany Social and Face Branding (resources/views/app-site-*.blade.php, components/app-site): a dark page with cyan as the brand
  * colour. Inlined into <head> by App\Support\InlineAssets.
  */
 @import 'tailwindcss' source(none);
-@source '../views/nany-social.blade.php';
-@source '../views/nany-social-pricing.blade.php';
 @source '../views/app-site-landing.blade.php';
 @source '../views/app-site-pricing.blade.php';
 @source '../views/components/app-site';
@@ -30,13 +28,3 @@ html { scroll-behavior: smooth; scroll-padding-top: 7.5rem; -webkit-text-size-ad
 ::selection { background: var(--color-cyan); color: var(--color-on-cyan); }
 .skip { position: absolute; left: -9999px; top: 0; background: var(--color-cyan); color: var(--color-on-cyan); padding: 0.75rem 1rem; z-index: 50; }
 .skip:focus { left: 0; }
-
-/* The two plan tabs are two radio buttons: no script, and both lists stay in the page for search engines. */
-.plans-post, .plans-post-note { display: none; }
-#tab-post:checked ~ .plans-post { display: grid; }
-#tab-post:checked ~ .plans-post-note { display: block; }
-#tab-post:checked ~ .plans-edit, #tab-post:checked ~ .plans-edit-note { display: none; }
-#tab-edit:checked ~ .tabs label[for='tab-edit'],
-#tab-post:checked ~ .tabs label[for='tab-post'] { background: var(--color-cyan); color: var(--color-on-cyan); font-weight: 600; }
-#tab-edit:focus-visible ~ .tabs label[for='tab-edit'],
-#tab-post:focus-visible ~ .tabs label[for='tab-post'] { outline: 3px solid var(--color-cyan-light); outline-offset: 2px; }

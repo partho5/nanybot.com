@@ -79,10 +79,4 @@ class FaceBrandingTest extends TestCase
             'Which account do I use?',
         ]);
     }
-
-    public function test_the_nany_social_pages_are_unchanged_by_the_shared_views(): void
-    {
-        $this->get('/nany-social')->assertOk()->assertSee('data-testid="tab-edit"', false);
-        $this->get('/nany-social/pricing')->assertOk();
-    }
 }
