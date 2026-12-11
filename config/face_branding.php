@@ -47,8 +47,8 @@ return [
             'eyebrow' => 'Online presence framework for service providers',
             'headline' => 'Make your potential customers',
             'accent' => 'choose you over your competitors.',
-            'text' => 'Being online is simple. Staying online with videos for years is costly, so most people stop. We cut that cost to 2 minutes a day.',
-            'lead' => ['bold' => 'Your job: talk for 2 minutes. Our job: everything else,', 'rest' => ' with scheduling on 30+ platforms free.'],
+            'text' => 'Being online is simple. Staying online with videos for years is costly, so most people stop. We cut that cost sharply, in time and in money.',
+            'lead' => ['bold' => 'Your job: talk for 2 minutes. Our job: everything else,', 'rest' => ' so your customers keep seeing your face until they trust you.'],
             'buttons' => [
                 'primary' => ['label' => 'Install the app: 3 edited videos free', 'href' => $play],
                 'secondary' => ['label' => 'See plans', 'href' => '#prices'],

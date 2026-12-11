@@ -70,7 +70,9 @@ class FaceBrandingTest extends TestCase
     public function test_the_opening_is_followed_by_the_framework_story(): void
     {
         $this->get('/face-branding')->assertSeeInOrder([
+            'We cut that cost sharply, in time and in money.',
             'Your job: talk for 2 minutes. Our job: everything else,',
+            'so your customers keep seeing your face until they trust you.',
             'One app instead of many tools.',
             'Trust comes from a face people keep seeing.',
             'Why almost everyone stops.',
@@ -78,5 +80,17 @@ class FaceBrandingTest extends TestCase
             'How many videos do you want each month?',
             'Which account do I use?',
         ]);
+    }
+
+    public function test_the_opening_says_the_cost_is_cut_and_why_the_face_matters(): void
+    {
+        $html = $this->get('/face-branding')->getContent();
+        $opening = $this->opening($html);
+
+        $this->assertStringContainsString('We cut that cost sharply, in time and in money.', $opening);
+        $this->assertStringContainsString('<strong class="font-semibold">Your job: talk for 2 minutes. Our job: everything else,</strong> so your customers keep seeing your face until they trust you.', $html);
+        $this->assertStringContainsString('Your job: talk for 2 minutes. Our job: everything else, so your customers keep seeing your face until they trust you.', $opening);
+        $this->assertStringNotContainsString('2 minutes a day', $opening);
+        $this->assertStringNotContainsString('scheduling on 30+ platforms free', $opening);
     }
 }
