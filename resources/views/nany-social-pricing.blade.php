@@ -20,7 +20,7 @@
         <x-nany-social.prices :social="$social" heading="h1" title="Nany Social prices" />
     </div>
     <section class="mx-auto max-w-3xl px-5 pb-24 text-soft">
-        <p>All prices are in US dollars, per month. Start free with 3 edited videos. <a href="/docs/nany-social/how-videos-are-counted" class="text-cyan underline">How videos are counted</a>.</p>
+        <p>All prices are in US dollars, per month. Video plans use the Nany Social mobile app (Face Branding). Posting plans use the website. Start free with 3 edited videos in the mobile app. <a href="/docs/nany-social/how-videos-are-counted" class="text-cyan underline">How videos are counted</a>.</p>
     </section>
     <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 </x-nany-social.layout>

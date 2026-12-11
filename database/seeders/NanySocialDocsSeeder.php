@@ -98,7 +98,7 @@ class NanySocialDocsSeeder extends Seeder
             ]],
             ['Plans and videos', 'plans-and-videos', 'How videos are counted, kept and priced.', [
                 ['How videos are counted', 'how-videos-are-counted', <<<'HTML'
-                    <p>Every plan and every balance counts in videos. See <a href="https://nanybot.com/nany-social/#prices">the plans and prices</a>.</p>
+                    <p>Every plan and every balance counts in videos. See <a href="https://nanybot.com/nany-social/pricing">the plans and prices</a>.</p>
                     <h2>Levels</h2>
                     <p>How much one edit uses depends on the level you choose. Advanced uses 1 video, Standard uses 0.8 and Basic uses 0.7.</p>
                     <h2>One video</h2>

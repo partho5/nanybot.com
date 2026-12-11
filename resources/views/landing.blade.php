@@ -50,7 +50,7 @@
           </div>
           <h3 class="mt-12 text-4xl sm:text-5xl font-extrabold tracking-tight">Nany Social</h3>
           <p class="mt-2 font-mono text-sm text-mute group-hover:text-paper/70">Social media autopilot</p>
-          <p class="mt-6 max-w-md text-lg leading-snug">A social media autopilot with scheduling. Queue your posts once and they publish across 30+ platforms on time.</p>
+          <p class="mt-6 max-w-md text-lg leading-snug">A social media autopilot with scheduling. Queue your posts once and they publish across 30+ platforms on time. Record and edit videos in its mobile app.</p>
         </div>
         <div>
           <p class="text-sm"><span class="font-mono uppercase tracking-wider text-xs text-mute group-hover:text-paper/70">Replaces&nbsp;&nbsp;</span>Posting by hand, account by account, every day.</p>

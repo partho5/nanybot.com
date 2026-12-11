@@ -54,9 +54,28 @@ class NanySocialTest extends TestCase
         $this->assertSame('published', $page->status->value);
     }
 
+    public function test_the_link_migration_points_a_seeded_page_to_the_pricing_page(): void
+    {
+        $this->seed(NanySocialDocsSeeder::class);
+        $page = DocProduct::where('slug', 'nany-social')->firstOrFail()->pages()->where('slug', 'how-videos-are-counted')->firstOrFail();
+        $page->update(['body' => str_replace('/nany-social/pricing', '/nany-social/#prices', $page->body)]);
+
+        (require database_path('migrations/2026_12_11_000001_point_nany_social_docs_to_pricing_page.php'))->up();
+
+        $this->assertStringContainsString('/nany-social/pricing', $page->refresh()->body);
+        $this->assertSame('published', $page->status->value);
+    }
+
     public function test_the_page_says_mobile_app_and_never_android_app(): void
     {
         $this->get('/nany-social')->assertSee('mobile app')->assertDontSee('Android');
+    }
+
+    public function test_both_pages_name_the_mobile_app_that_video_plans_use(): void
+    {
+        foreach (['/nany-social', '/nany-social/pricing'] as $path) {
+            $this->get($path)->assertSee('Face Branding');
+        }
     }
 
     public function test_prices_have_their_own_page_that_search_engines_and_ai_tools_find(): void

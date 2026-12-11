@@ -13,11 +13,11 @@
                 <input type="radio" name="plans" id="tab-edit" class="sr-only" checked>
                 <input type="radio" name="plans" id="tab-post" class="sr-only">
                 <div class="tabs mx-auto flex w-fit flex-wrap justify-center gap-1.5 rounded-2xl bg-panel p-1.5">
-                    <label for="tab-edit" data-testid="tab-edit" class="flex min-h-12 cursor-pointer items-center rounded-xl px-6">Edit my videos and post them</label>
-                    <label for="tab-post" data-testid="tab-post" class="flex min-h-12 cursor-pointer items-center rounded-xl px-6">I have my own content, just post it</label>
+                    <label for="tab-edit" data-testid="tab-edit" class="flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-6 py-2 text-center">Mobile app: edit my videos and post them</label>
+                    <label for="tab-post" data-testid="tab-post" class="flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-6 py-2 text-center">Website: just post my content</label>
                 </div>
-                <p class="plans-edit-note mt-5 text-center text-soft">Needs <a href="{{ $phoneApp }}" class="text-cyan underline">our mobile app</a> for recording and editing.</p>
-                <p class="plans-post-note mt-5 text-center text-soft">Website only. No app needed.</p>
+                <p class="plans-edit-note mt-5 text-center text-soft">You record and edit in <a href="{{ $phoneApp }}" class="text-cyan underline">Face Branding</a>, the Nany Social mobile app. Posting is included.</p>
+                <p class="plans-post-note mt-5 text-center text-soft">You use the Nany Social website. No app needed.</p>
                 <div class="plans-edit mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                     @foreach ($social['video_plans'] as $plan)
                         <x-nany-social.plan :plan="$plan" :href="$planHref($plan['key'])" />

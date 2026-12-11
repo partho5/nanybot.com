@@ -23,8 +23,8 @@ class NanySocialController extends Controller
     public function pricing(): View
     {
         $seo = Seo::make(
-            'Nany Social prices: video editing and social media posting plans',
-            'Monthly plans from $10 to post your own content, and from $39 for AI-edited videos that are posted for you. Teams plan and agency service available.',
+            'Nany Social prices: mobile app video editing and website posting plans',
+            'Monthly plans from $5 to post your own content, and from $39 for videos AI-edited in our mobile app and posted for you. Teams plan and agency service available.',
             url('nany-social/pricing'),
         );
 

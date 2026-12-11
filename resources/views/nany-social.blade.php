@@ -18,6 +18,7 @@
 <x-nany-social.layout :seo="$seo" :social="$social">
     <section class="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-5 pt-16 pb-24 sm:pt-24">
         <div class="flex-[1_1_28rem] space-y-8">
+            <p class="font-semibold text-cyan">Nany Social mobile app: Face Branding</p>
             <h1 class="font-display text-[clamp(2.6rem,6vw,4.4rem)] font-bold leading-[1.04]">Record on your phone. <span class="text-cyan">We edit it and post it, to all the social media.</span></h1>
             <p class="max-w-xl text-xl text-soft">You know what to say. Talk for two minutes and get back an edited, subtitled video, posted where your customers are.</p>
             <div class="flex flex-wrap items-center gap-4">
