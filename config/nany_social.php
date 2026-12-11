@@ -16,7 +16,7 @@ $posting = [
 ];
 $more = ['Miss a day? We post for you', 'AI assistant for your posts'];
 $all = [...$posting, ...$more, 'Your team and your other tools'];
-$video = ['All of AI editing', 'Subtitles in every edited video', 'Posting included', '150 posts per month', ...$all];
+$video = ['All of AI editing', 'Subtitles in every edited video', 'Posting included', '150 posts per month (5 per day)', ...$all];
 
 return [
     'app_url' => $app,
@@ -29,15 +29,16 @@ return [
         ['key' => 'PLAN_7', 'name' => 'Every day', 'big' => '30', 'unit' => 'videos a month', 'price' => '$210', 'lines' => $video],
     ],
 
+    // The big number is what grows with the price (posts), so Free never looks larger than a paid plan.
     'posting_plans' => [
-        ['key' => null, 'name' => 'Free', 'big' => 'Unlimited', 'unit' => 'recording', 'price' => '$0', 'lines' => [
-            'Recording, video editor, all sizes',
+        ['key' => null, 'name' => 'Free', 'big' => '3', 'unit' => 'edited videos, once', 'price' => '$0', 'lines' => [
+            'Unlimited recording',
+            'Video editor, all sizes',
             'Draw on slides, change your background (3 recordings each)',
-            '3 edited videos, once',
         ]],
-        ['key' => 'PLAN_1', 'name' => 'Once a day', 'big' => '5', 'unit' => 'platforms', 'price' => '$10', 'lines' => ['30 posts per month', ...$posting]],
-        ['key' => 'PLAN_2', 'name' => 'Twice a day', 'big' => '10', 'unit' => 'platforms', 'price' => '$20', 'lines' => ['60 posts per month', ...$posting, ...$more]],
-        ['key' => 'PLAN_3', 'name' => '5 times a day', 'big' => 'All', 'unit' => 'platforms', 'price' => '$30', 'lines' => ['150 posts per month', ...$all]],
+        ['key' => 'PLAN_1', 'name' => 'Once a day', 'big' => '30', 'unit' => 'posts per month', 'sub' => '(1 per day)', 'price' => '$10', 'lines' => ['5 platforms', ...$posting]],
+        ['key' => 'PLAN_2', 'name' => 'Twice a day', 'big' => '60', 'unit' => 'posts per month', 'sub' => '(2 per day)', 'price' => '$20', 'lines' => ['10 platforms', ...$posting, ...$more]],
+        ['key' => 'PLAN_3', 'name' => '5 times a day', 'big' => '150', 'unit' => 'posts per month', 'sub' => '(5 per day)', 'price' => '$30', 'lines' => ['All platforms', ...$all]],
     ],
 
     'teams' => ['key' => 'PLAN_8', 'name' => 'Teams', 'videos' => '100 videos a month', 'price' => '$500'],

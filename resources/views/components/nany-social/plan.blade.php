@@ -2,10 +2,11 @@
 @php($best = $plan['recommended'] ?? false)
 <article data-testid="plan-{{ $plan['key'] ?? 'free' }}" class="flex flex-col rounded-2xl border-2 bg-panel p-7 xl:p-8 {{ $best ? 'border-cyan shadow-[0_0_40px_-12px] shadow-cyan/50' : 'border-edge' }}">
     <p class="min-h-6 text-center text-sm font-semibold text-cyan">{{ $best ? 'Recommended' : '' }}</p>
-    <h3 class="mt-2 rounded-xl bg-snow px-3 py-3.5 text-center font-display text-xl font-bold text-night">{{ $plan['name'] }}</h3>
+    <h3 class="mt-2 rounded-full bg-snow px-4 py-3.5 text-center font-display text-xl font-bold text-night">{{ $plan['name'] }}</h3>
     <div class="pt-6 text-center">
-        <p class="flex min-h-20 items-center justify-center font-display font-bold leading-none text-cyan {{ strlen($plan['big']) > 3 ? 'text-5xl' : 'text-7xl' }}">{{ $plan['big'] }}</p>
+        <p class="flex min-h-20 items-center justify-center font-display font-bold leading-none text-cyan text-7xl">{{ $plan['big'] }}</p>
         <p class="text-lg font-semibold">{{ $plan['unit'] }}</p>
+        <p class="min-h-6 text-soft">{{ $plan['sub'] ?? '' }}</p>
     </div>
     <p class="border-b border-edge pt-3 pb-6 text-center text-xl">{{ $plan['price'] }} <span class="text-soft">a month</span></p>
     <ul class="space-y-3.5 py-6">
