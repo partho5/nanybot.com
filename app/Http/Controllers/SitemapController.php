@@ -19,6 +19,7 @@ class SitemapController extends Controller
         'terms' => '2026-10-14',
         'refund' => '2026-10-14',
         'contact' => '2026-10-14',
+        'nany-social/' => '2026-12-11',
         'ai-laptop-solver/' => '2026-10-02',
         'ai-laptop-solver/privacy/' => '2026-09-29',
         'ai-laptop-solver/terms/' => '2026-10-01',
@@ -42,7 +43,7 @@ class SitemapController extends Controller
 
         // Company pages and the AI Laptop Solver static site (public/ai-laptop-solver).
         foreach (self::STATIC_PAGES as $path => $lastmod) {
-            $urls[] = $this->entry(url($path), $lastmod, 'monthly', str_starts_with($path, 'ai-laptop-solver') ? '0.7' : '0.3');
+            $urls[] = $this->entry(url($path), $lastmod, 'monthly', str_starts_with($path, 'ai-laptop-solver') || str_starts_with($path, 'nany-social') ? '0.7' : '0.3');
         }
 
         foreach ($articles as $article) {

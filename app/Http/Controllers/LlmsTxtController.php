@@ -25,6 +25,7 @@ class LlmsTxtController extends Controller
             '',
             '## Key Pages',
             '- Homepage: '.url('/'),
+            '- Nany Social (social media posting and video editing, with prices): '.url('nany-social').'/',
             '- Blog: '.route('blog.index'),
             '- RSS feed: '.route('blog.feed'),
             '- Sitemap: '.route('sitemap'),

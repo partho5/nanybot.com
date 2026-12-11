@@ -1,0 +1,36 @@
+/*
+ * Nany Social's landing page only (resources/views/nany-social.blade.php): a dark page with cyan as the brand
+ * colour. Inlined into <head> by App\Support\InlineAssets.
+ */
+@import 'tailwindcss' source(none);
+@source '../views/nany-social.blade.php';
+@source '../views/components/nany-social';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+    --color-night: #0b1013;
+    --color-panel: #121a1f;
+    --color-edge: #22313a;
+    --color-snow: #eef6f8;
+    --color-soft: #a9bcc4;
+    --color-cyan: #22d3ee;
+    --color-cyan-light: #67e8f9;
+    --color-on-cyan: #031417;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+:focus-visible { outline: 3px solid var(--color-cyan-light); outline-offset: 3px; }
+::selection { background: var(--color-cyan); color: var(--color-on-cyan); }
+.skip { position: absolute; left: -9999px; top: 0; background: var(--color-cyan); color: var(--color-on-cyan); padding: 0.75rem 1rem; z-index: 50; }
+.skip:focus { left: 0; }
+
+/* The two plan tabs are two radio buttons: no script, and both lists stay in the page for search engines. */
+.plans-post { display: none; }
+#tab-post:checked ~ .plans-post { display: grid; }
+#tab-post:checked ~ .plans-edit { display: none; }
+#tab-edit:checked ~ .tabs label[for='tab-edit'],
+#tab-post:checked ~ .tabs label[for='tab-post'] { background: var(--color-cyan); color: var(--color-on-cyan); font-weight: 600; }
+#tab-edit:focus-visible ~ .tabs label[for='tab-edit'],
+#tab-post:focus-visible ~ .tabs label[for='tab-post'] { outline: 3px solid var(--color-cyan-light); outline-offset: 2px; }

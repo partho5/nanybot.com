@@ -42,7 +42,7 @@
         </div>
       </a>
 
-      <a href="https://social.nanybot.com/" class="group flex flex-col justify-between gap-12 bg-paper p-6 sm:p-8 min-h-[24rem] transition-colors duration-150 hover:bg-ink hover:text-paper">
+      <a href="/nany-social/" class="group flex flex-col justify-between gap-12 bg-paper p-6 sm:p-8 min-h-[24rem] transition-colors duration-150 hover:bg-ink hover:text-paper">
         <div>
           <div class="flex items-start justify-between gap-4 font-mono text-xs uppercase tracking-wider">
             <span>02</span>
