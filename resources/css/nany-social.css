@@ -20,7 +20,9 @@
     --color-on-cyan: #031417;
 }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* The menu stays at the top: a jump to a section stops below it (it takes two lines on a narrow screen). */
+html { scroll-behavior: smooth; scroll-padding-top: 7.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (min-width: 48rem) { html { scroll-padding-top: 5.5rem; } }
 :focus-visible { outline: 3px solid var(--color-cyan-light); outline-offset: 3px; }
 ::selection { background: var(--color-cyan); color: var(--color-on-cyan); }
 .skip { position: absolute; left: -9999px; top: 0; background: var(--color-cyan); color: var(--color-on-cyan); padding: 0.75rem 1rem; z-index: 50; }

@@ -46,13 +46,13 @@
 <body class="bg-night font-sans text-[17px] leading-relaxed text-snow antialiased">
 <a href="#main" class="skip">Skip to content</a>
 
-<header class="border-b border-edge">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+<header class="sticky top-0 z-40 border-b border-edge bg-night/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 sm:py-4">
         <a href="/nany-social/" class="flex items-center gap-2.5 font-display text-xl font-bold"><img src="/logo-64.png" alt="" width="32" height="32" class="block size-8 rounded-lg">Nany Social</a>
-        <nav aria-label="Main" class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <nav aria-label="Main" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] sm:gap-x-6 sm:text-[17px]">
             <a href="#prices" class="{{ $link }}">Prices</a>
-            <a href="#questions" class="{{ $link }}">Questions</a>
-            <a href="/docs/nany-social" class="{{ $link }}">Docs</a>
+            <a href="#questions" class="{{ $link }} max-sm:hidden">Questions</a>
+            <a href="/docs/nany-social" class="{{ $link }} max-sm:hidden">Docs</a>
             <a href="{{ $signUp }}" class="{{ $link }}">Sign in</a>
             <a href="{{ $signUp }}" class="inline-flex min-h-11 items-center rounded-xl bg-cyan px-5 font-semibold text-on-cyan hover:bg-cyan-light">Start free</a>
         </nav>
@@ -188,7 +188,7 @@
         </div>
     </section>
 
-    <section id="questions" class="mx-auto flex max-w-6xl scroll-mt-4 flex-wrap gap-10 px-5 pb-24">
+    <section id="questions" class="mx-auto flex max-w-6xl flex-wrap gap-10 px-5 pb-24">
         <h2 class="flex-[1_1_16rem] font-display text-4xl font-bold leading-tight">Before you start</h2>
         <div class="flex-[2_1_30rem] space-y-7">
             @foreach ($faq as [$question, $answer])
