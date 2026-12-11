@@ -42,6 +42,10 @@ return [
         ],
     ],
 
+    'dropbox' => [
+        'access_token' => env('DROPBOX_ACCESS_TOKEN'),
+    ],
+
     'cloudinary' => [
         'cloud_name' => env('VITE_CLOUDINARY_CLOUD_NAME'),
         'api_key' => env('CLOUDINARY_API_KEY'),
