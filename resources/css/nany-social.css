@@ -5,6 +5,8 @@
 @import 'tailwindcss' source(none);
 @source '../views/nany-social.blade.php';
 @source '../views/nany-social-pricing.blade.php';
+@source '../views/app-site-landing.blade.php';
+@source '../views/app-site-pricing.blade.php';
 @source '../views/components/app-site';
 
 @theme {

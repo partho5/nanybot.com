@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Blog\BlogController;
 use App\Http\Controllers\Docs\DocsController;
+use App\Http\Controllers\FaceBrandingController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LlmsTxtController;
@@ -22,6 +23,8 @@ foreach (array_keys(PageController::PAGES) as $page) {
 }
 Route::get('nany-social', [NanySocialController::class, 'index'])->name('nany-social');
 Route::get('nany-social/pricing', [NanySocialController::class, 'pricing'])->name('nany-social.pricing');
+Route::get('face-branding', [FaceBrandingController::class, 'index'])->name('face-branding');
+Route::get('face-branding/pricing', [FaceBrandingController::class, 'pricing'])->name('face-branding.pricing');
 Route::get('robots.txt', RobotsController::class)->name('robots');
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('llms.txt', LlmsTxtController::class)->name('llms');
