@@ -179,7 +179,7 @@
                 </div>
                 <div data-testid="package-agency" class="flex flex-wrap items-center justify-between gap-6 rounded-2xl border-2 border-edge bg-panel p-8">
                     <div>
-                        <h3 class="font-display text-2xl font-bold">Content Creation Agency</h3>
+                        <h3 class="font-display text-2xl font-bold">Agency</h3>
                         <p class="mt-2 text-soft">Want your content made for you? Tell us what you need.</p>
                     </div>
                     <a href="{{ route('contact') }}" class="{{ $button }}">Contact us</a>
