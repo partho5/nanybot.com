@@ -16,6 +16,7 @@
         "laravel/tinker": "^2.10.1",
         "laravel/wayfinder": "^0.1.9",
         "league/html-to-markdown": "^5.1",
+        "maxmind-db/reader": "^1.15",
         "scrivo/highlight.php": "^9.18",
         "symfony/html-sanitizer": "^8.1",
         "symfony/http-client": "^7.4",

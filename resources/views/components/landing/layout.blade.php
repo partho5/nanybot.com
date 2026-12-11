@@ -83,5 +83,6 @@
   </div>
 </footer>
 @stack('scripts')
+<x-visit-beacon />
 </body>
 </html>

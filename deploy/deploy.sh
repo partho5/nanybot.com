@@ -31,6 +31,9 @@ sudo -u $SITE php artisan route:cache
 sudo -u $SITE php artisan view:cache
 sudo -u $SITE php artisan event:cache
 
+echo "==> country database for visits (a failed download keeps the old file and does not stop the deploy)"
+sudo -u $SITE php artisan geoip:update || echo "WARNING: geoip:update failed; visits keep the old country file"
+
 echo "==> clearing the static page cache"
 sudo -u $SITE php artisan blog:cache-clear
 

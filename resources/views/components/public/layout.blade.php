@@ -128,5 +128,8 @@
         </div>
     </footer>
     {{ $scripts ?? '' }}
+    @unless (request()->routeIs('admin.*'))
+        <x-visit-beacon />
+    @endunless
 </body>
 </html>

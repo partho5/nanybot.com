@@ -376,5 +376,8 @@
             requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('motion-ready')));
         })();
     </script>
+    @unless ($preview)
+        <x-visit-beacon />
+    @endunless
 </body>
 </html>

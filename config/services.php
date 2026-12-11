@@ -50,6 +50,12 @@ return [
         'folder' => env('CLOUDINARY_FOLDER', 'nanybot'),
     ],
 
+    // DB-IP "IP to Country Lite" (CC BY 4.0), refreshed monthly by `php artisan geoip:update`.
+    'geoip' => [
+        'path' => storage_path('app/geoip/dbip-country-lite.mmdb'),
+        'url' => 'https://download.db-ip.com/free/dbip-country-lite-%s.mmdb.gz',
+    ],
+
     'contact_email' => env('SERVICE_CONTACT_EMAIL'),
 
 ];

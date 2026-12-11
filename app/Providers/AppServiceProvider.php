@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Observers\ArticleObserver;
 use App\Observers\DocPageObserver;
 use App\Observers\FlushPageCacheObserver;
+use App\Services\Visits\CountryLookup;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -28,7 +29,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(CountryLookup::class, fn () => new CountryLookup((string) config('services.geoip.path')));
     }
 
     /**

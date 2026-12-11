@@ -64,5 +64,6 @@
         </nav>
     </div>
 </footer>
+<x-visit-beacon />
 </body>
 </html>
