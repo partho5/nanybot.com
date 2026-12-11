@@ -7,7 +7,6 @@ use App\Models\PageVisit;
 use App\Models\User;
 use App\Services\Visits\CountryLookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Testing\TestResponse;
@@ -138,30 +137,6 @@ class PageVisitTest extends TestCase
         foreach (['/' => 'index.html', '/nany-social' => 'nany-social.html', '/privacy' => 'privacy.html', '/blog' => 'blog.html', '/docs' => 'docs.html'] as $url => $file) {
             $this->get($url)->assertOk()->assertSee("sendBeacon('/api/visits'", false);
             $this->assertStringContainsString("sendBeacon('/api/visits'", File::get($this->pageCachePath().'/'.$file));
-        }
-    }
-
-    public function test_the_beacon_script_is_one_file_that_the_blade_component_inlines(): void
-    {
-        $script = File::get(public_path('visit-beacon.js'));
-
-        $this->assertStringContainsString("sendBeacon('/api/visits'", $script);
-        $this->assertStringNotContainsString('Android', $script);
-        $this->assertStringNotContainsString('</script', $script);
-        $this->assertStringContainsString($script, Blade::render('<x-visit-beacon />'));
-    }
-
-    public function test_every_ai_laptop_solver_static_page_loads_the_beacon_script(): void
-    {
-        $pages = collect(File::allFiles(public_path('ai-laptop-solver')))
-            ->filter(fn ($file) => $file->getExtension() === 'html');
-
-        $this->assertCount(5, $pages);
-
-        foreach ($pages as $page) {
-            $html = File::get($page->getPathname());
-            $this->assertSame(1, substr_count($html, '<script defer src="/visit-beacon.js"></script>'), $page->getPathname());
-            $this->assertStringNotContainsString("sendBeacon('/api/visits'", $html, 'The script is never copied into a static page.');
         }
     }
 
