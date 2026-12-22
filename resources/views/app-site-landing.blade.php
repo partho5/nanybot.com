@@ -9,7 +9,9 @@
         <div class="flex-[1_1_28rem] space-y-8">
             <p class="font-semibold text-cyan">{{ $opening['eyebrow'] }}</p>
             <h1 class="font-display text-[clamp(2.6rem,6vw,4.4rem)] font-bold leading-[1.04]">{{ $opening['headline'] }} <span class="text-cyan">{{ $opening['accent'] }}</span></h1>
-            <p class="max-w-xl text-xl text-soft">{{ $opening['text'] }}</p>
+            @isset($opening['text'])
+                <p class="max-w-xl text-xl text-soft">{{ $opening['text'] }}</p>
+            @endisset
             @isset($opening['lead'])
                 <p class="max-w-xl text-xl"><strong class="font-semibold">{{ $opening['lead']['bold'] }}</strong>{{ $opening['lead']['rest'] }}</p>
             @endisset
@@ -23,8 +25,12 @@
         @endif
     </section>
 
+    @isset($copy['story'])
+        <x-app-site.face-branding-story :story="$copy['story']" />
+    @endisset
+
     @foreach ($copy['sections'] as $section)
-        <section id="{{ $section['id'] }}" class="mx-auto max-w-6xl px-5 pb-24">
+        <section id="{{ $section['id'] }}" @class(['mx-auto max-w-6xl px-5 pb-24', 'pt-20 sm:pt-24' => $loop->first && isset($copy['story'])])>
             <div @class(['rounded-3xl border border-cyan/40 bg-panel p-8 sm:p-12' => $section['panel'] ?? false])>
                 <h2 class="max-w-3xl font-display text-4xl font-bold leading-tight">{{ $section['heading'] }}</h2>
                 @foreach ($section['paragraphs'] ?? [] as $paragraph)

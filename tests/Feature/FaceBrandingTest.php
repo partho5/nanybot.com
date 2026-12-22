@@ -67,30 +67,55 @@ class FaceBrandingTest extends TestCase
         $this->assertStringNotContainsString('Nany Social', substr($plain, 0, (int) strpos($plain, 'Before you start')));
     }
 
-    public function test_the_opening_is_followed_by_the_framework_story(): void
+    public function test_the_opening_is_followed_by_the_four_beat_story_and_steps(): void
     {
-        $this->get('/face-branding')->assertSeeInOrder([
-            'We cut that cost sharply, in time and in money.',
-            'Your job: talk for 2 minutes. Our job: everything else,',
-            'so your customers keep seeing your face until they trust you.',
+        $response = $this->get('/face-branding')->assertSeeInOrder([
+            'Growing a personal brand has an',
+            'open-secret formula.',
+            'Everyone knows it.',
+            'Almost no one can execute it.',
+            'Known',
+            'The formula is simple',
+            'Hard',
+            'Execution takes huge time',
+            'Risky',
+            'One gap, and the algorithm cuts your reach',
+            "Here's how it works:",
+            'Show up with your face.',
+            'Consistently. For 6 months to 1 year.',
+            'Follow a few simple strategies.',
+            'People start recognizing you.',
+            'Then they start trusting your service.',
+            'How much do you charge?',
+            '90%',
+            'Give up',
+            '10%',
+            'You see them everywhere',
+            '90% of people give up.',
+            'They are the remaining 10%.',
+            'Face Branding app makes building a personal brand',
+            'easier than ever.',
+            'You do: talk for 2 minutes.',
+            'This software does: everything else.',
+            'Start with 3 free videos',
             'One app instead of many tools.',
-            'Trust comes from a face people keep seeing.',
-            'Why almost everyone stops.',
             'Why I built this.',
             'How many videos do you want each month?',
             'Which account do I use?',
         ]);
+
+        $response->assertDontSee('trusting on your service');
     }
 
-    public function test_the_opening_says_the_cost_is_cut_and_why_the_face_matters(): void
+    public function test_the_opening_stays_focused_without_paragraph_copy(): void
     {
-        $html = $this->get('/face-branding')->getContent();
-        $opening = $this->opening($html);
+        $opening = $this->opening($this->get('/face-branding')->getContent());
 
-        $this->assertStringContainsString('We cut that cost sharply, in time and in money.', $opening);
-        $this->assertStringContainsString('<strong class="font-semibold">Your job: talk for 2 minutes. Our job: everything else,</strong> so your customers keep seeing your face until they trust you.', $html);
-        $this->assertStringContainsString('Your job: talk for 2 minutes. Our job: everything else, so your customers keep seeing your face until they trust you.', $opening);
+        $this->assertStringContainsString('Online presence framework for service providers', $opening);
+        $this->assertStringContainsString('Make your potential customers', $opening);
+        $this->assertStringContainsString('choose you over your competitors.', $opening);
+        $this->assertStringNotContainsString('We cut that cost sharply', $opening);
+        $this->assertStringNotContainsString('Your job: talk for 2 minutes.', $opening);
         $this->assertStringNotContainsString('2 minutes a day', $opening);
-        $this->assertStringNotContainsString('scheduling on 30+ platforms free', $opening);
     }
 }

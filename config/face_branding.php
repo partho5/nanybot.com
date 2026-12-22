@@ -47,13 +47,51 @@ return [
             'eyebrow' => 'Online presence framework for service providers',
             'headline' => 'Make your potential customers',
             'accent' => 'choose you over your competitors.',
-            'text' => 'Being online is simple. Staying online with videos for years is costly, so most people stop. We cut that cost sharply, in time and in money.',
-            'lead' => ['bold' => 'Your job: talk for 2 minutes. Our job: everything else,', 'rest' => ' so your customers keep seeing your face until they trust you.'],
             'buttons' => [
                 'primary' => ['label' => 'Install the app: 3 edited videos free', 'href' => $play],
                 'secondary' => ['label' => 'See plans', 'href' => '#prices'],
             ],
             'visual' => true,
+        ],
+        // Four visual story beats rendered right after the hero (resources/views/components/app-site/face-branding-story.blade.php).
+        'story' => [
+            'open_secret' => [
+                'lead' => 'Growing a personal brand has an',
+                'accent' => 'open-secret formula.',
+                'line_one' => 'Everyone knows it.',
+                'line_two' => 'Almost no one can execute it.',
+                'cards' => [
+                    ['label' => 'Known', 'text' => 'The formula is simple', 'tone' => 'cyan'],
+                    ['label' => 'Hard', 'text' => 'Execution takes huge time', 'tone' => 'amber'],
+                    ['label' => 'Risky', 'text' => 'One gap, and the algorithm cuts your reach', 'tone' => 'rose'],
+                ],
+            ],
+            'how_it_works' => [
+                'heading' => "Here's how it works:",
+                'steps' => [
+                    'Show up with your face.',
+                    'Consistently. For 6 months to 1 year.',
+                    'Follow a few simple strategies.',
+                ],
+                'result_one' => 'People start recognizing you.',
+                'result_two' => 'Then they start trusting your service.',
+                'comment' => '"How much do you charge?"',
+            ],
+            'reality' => [
+                'majority_label' => 'Give up',
+                'minority_label' => 'You see them everywhere',
+                'line_one' => 'Doing this takes so much time and effort, nearly',
+                'line_one_bold' => '90% of people give up.',
+                'line_two' => 'Those people you see everywhere on social media?',
+                'line_two_bold' => 'They are the remaining 10%.',
+            ],
+            'turn' => [
+                'headline' => 'Face Branding app makes building a personal brand',
+                'accent' => 'easier than ever.',
+                'subline_bold' => 'You do: talk for 2 minutes.',
+                'subline_rest' => 'This software does: everything else.',
+                'button' => ['label' => 'Start with 3 free videos', 'href' => $play],
+            ],
         ],
         // Each section: heading, then paragraphs, formula, list, cards and signature, when present.
         'sections' => [
@@ -71,32 +109,6 @@ return [
                     ['Every size', 'Each video is made in 9:16, 1:1 and 4:5, so it fits all social media.'],
                     ['Captions', 'A caption or description for each post, with hashtags where they fit.'],
                     ['Scheduled posting', 'Your posts publish by themselves on 30+ platforms. This last step is free.'],
-                ],
-            ],
-            [
-                'id' => 'why',
-                'heading' => 'Trust comes from a face people keep seeing.',
-                'paragraphs' => [
-                    'People trust faces they know. They know the faces they see often. Psychologists call this the mere-exposure effect. The more often people see a face, the more they like it and trust it. It is one of the most tested findings in psychology.',
-                    'Trust is what makes people buy. 81% say they must be able to trust a brand before they buy from it (Edelman Trust Barometer).',
-                    'So the strategy is one word: consistency. Social media rewards it too. Post regularly, and it shows you to more people. Stop, and it forgets you.',
-                    'A personal brand does not come from one great video. It comes from being seen, day after day. Consistency works best when every video does three things.',
-                ],
-                'cards' => [
-                    ['Answers one question', 'Choose a question your customers ask. Then you are known for one thing.'],
-                    ['Gives one useful tip', 'Give it for free. People buy from the person who helped them.'],
-                    ['Shows the real you', 'Do not make a perfect ad. Real builds trust.'],
-                ],
-            ],
-            [
-                'id' => 'stop',
-                'heading' => 'Why almost everyone stops.',
-                'paragraphs' => ['The strategy does not fail. Keeping it up takes hours, every week. Face Branding removes each reason to stop.'],
-                'cards' => [
-                    ['I do not know what to say.', 'The content plan writes your next videos, script included.'],
-                    ['I am nervous on camera.', 'The Practice screen lets you rehearse your script before you record.'],
-                    ['I have no time to edit.', 'AI editing does it for you.'],
-                    ['Sizes, captions and posting take too long.', 'Every size, caption and post is done for you, on 30+ platforms, on schedule.'],
                 ],
             ],
             [
